@@ -1197,6 +1197,14 @@ body.abw-lb-open { overflow: hidden; }
     margin-top: 26px;
     align-items: start;
 }
+/* الصورة الكبيرة والكلام تحتها في عمود واحد */
+.abw-gcol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+.abw-gline-body.abw-ph { opacity: 0.42; }
 .abw-gline {
     position: relative;
     display: flex;
@@ -1396,7 +1404,7 @@ body.abw-lb-open { overflow: hidden; }
 شيب بداية الجرافيك: بداية الجرافيك
 عنوان بداية الجرافيك: منين بدأت في الجرافيك
 سطر بداية الجرافيك: 
-حكاية بداية الجرافيك: 
+حكاية بداية الجرافيك: بدأت الجرافيك من برامج بسيطة على الموبايل. أول تصاميم كانت ليا أنا، أجرب وأعيد، وبعدها بقيت أعمل لأصحابي. لحد دلوقتي بحاول أطلع كل شغل نضيف وواضح.
 </script>
 
 <!-- ===== محطات بداية الجرافيك =====
@@ -1440,14 +1448,15 @@ body.abw-lb-open { overflow: hidden; }
     <p class="abw-lead" data-t="سطر بداية الجرافيك"></p>
 
     <div class="abw-gline-wrap">
-      <figure class="abw-begin-photo">
-        <span class="abw-card-empty">مكان الصورة</span>
-        <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
-      </figure>
+      <div class="abw-gcol">
+        <figure class="abw-begin-photo">
+          <span class="abw-card-empty">مكان الصورة</span>
+          <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
+        </figure>
+        <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
+      </div>
       <div class="abw-gline" id="abw-gbegin-line"></div>
     </div>
-
-    <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
   </div>
 </section>
 
@@ -2996,6 +3005,25 @@ body.abw-lb-open { overflow: hidden; }
 
     var body = document.createElement('div');
     body.className = 'abw-gline-body';
+
+    if (!e.year && !e.title && !e.desc) {
+      body.className += ' abw-ph';
+      var py = document.createElement('span');
+      py.className = 'abw-gline-year';
+      py.textContent = 'سنة';
+      body.appendChild(py);
+      var ph = document.createElement('h3');
+      ph.className = 'abw-gline-title';
+      ph.textContent = 'عنوان المحطة';
+      body.appendChild(ph);
+      var pd = document.createElement('p');
+      pd.className = 'abw-gline-desc';
+      pd.textContent = 'سطر صغير يشرح المحطة.';
+      body.appendChild(pd);
+      item.appendChild(body);
+      frag.appendChild(item);
+      return;
+    }
 
     if (e.year) {
       var y = document.createElement('span');
