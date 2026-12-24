@@ -42,6 +42,96 @@
 اللينك:
 الصورة: work-3.jpg
 </script>
+
+<!-- ===== بيانات قسم المونتاج =====
+     كل كارت = 4 سطور. عشان تضيف فيديو: حط لينك يوتيوب (Unlisted) في سطر «اللينك»،
+     وحط اسم صورة الغلاف في سطر «الصورة» (مثال: montage-1.jpg).
+     سطر اللينك فاضي = الكارت بيفضل مكان فاضي. مفيش داعي تعدّل أي حاجة تانية. -->
+<script type="text/plain" id="abw-montage-data">
+مونتاج ١
+--------------------------------------------------
+العنوان: مونتاج ريلز
+الوصف: فيديو قصير جاهز للنشر
+اللينك:
+الصورة:
+--------------------------------------------------
+مونتاج ٢
+--------------------------------------------------
+العنوان: إعلان قصير
+الوصف: إعلان لمنتج أو خدمة
+اللينك:
+الصورة:
+--------------------------------------------------
+مونتاج ٣
+--------------------------------------------------
+العنوان: فيديو يوتيوب
+الوصف: مونتاج طويل بتقطيع وترتيب
+اللينك:
+الصورة:
+</script>
+<!-- ===== بيانات الكويز =====
+     أول سؤال هو البوابة: أول إجابة («أيوه») بتكمّل الأسئلة، وتاني إجابة
+     («مش دلوقتي») بتطلع رسالة شكر وبس. متغيّرش ترتيب الإجابتين دول.
+     كل سؤال بلوك لوحده: سطر «السؤال:» وبعده سطر «إجابة:» لكل اختيار.
+     عايز تغيّر سؤال؟ عدّل السطر بتاعه. عايز تشيل سؤال؟ امسح البلوك كله. -->
+<script type="text/plain" id="abw-quiz-data">
+سؤال ١ — البوابة
+--------------------------------------------------
+السؤال: هتبدأ معانا دلوقتي؟
+إجابة: أيوه
+إجابة: مش دلوقتي
+--------------------------------------------------
+سؤال ٢
+--------------------------------------------------
+السؤال: إيه أقرب حاجة للي في دماغك؟
+إجابة: فيديو أو ريلز
+إجابة: تصميم — غلاف أو شهادة أو بوست
+إجابة: لسه مش محدّد
+--------------------------------------------------
+سؤال ٣
+--------------------------------------------------
+السؤال: الشغل ده لمين؟
+إجابة: لمشروعي أو لشغلي
+إجابة: لحد صاحبي أو شركة بشتغل معاها
+إجابة: لسه بفكّر
+--------------------------------------------------
+سؤال ٤
+--------------------------------------------------
+السؤال: محتاجه إمتى؟
+إجابة: في أقرب وقت، الأسبوع ده
+إجابة: عندي وقت، بس مش بعيد
+إجابة: مفيش ميعاد، بستكشف
+--------------------------------------------------
+سؤال ٥
+--------------------------------------------------
+السؤال: الصور أو الفيديوهات الخام جاهزة؟
+إجابة: أيوه جاهزة
+إجابة: شوية، ونكمّل الباقي
+إجابة: لسه مفيش حاجة
+--------------------------------------------------
+سؤال ٦
+--------------------------------------------------
+السؤال: لو اتفقنا، مين اللي هيوافق على الشغل؟
+إجابة: أنا
+إجابة: أنا وصاحب القرار
+إجابة: لسه مش عارف
+</script>
+
+<!-- ===== رسالة الشكر =====
+     السطر الأول = العنوان، والسطر اللي بعده = الكلام. -->
+<script type="text/plain" id="abw-quiz-thanks">
+شكراً إنك موجود هنا
+لما تحب نبدأ أنا موجود — ارجع للصفحة في أي وقت، أو ابعتلي على الإيميل اللي تحت.
+</script>
+<!-- ===== لينكات السوشيال =====
+     كل سطر: اسم الشبكة، نقطتين، واللينك. سطر من غير لينك = الشبكة مش بتظهر.
+     مثال: فيسبوك: https://facebook.com/yourname -->
+<script type="text/plain" id="abw-social-data">
+إيميل: abdowaleedmo2007@gmail.com
+فيسبوك: https://www.facebook.com/abdo.waleedmohamed
+انستجرام: https://www.instagram.com/abdulrahman_waleed_official
+واتساب:
+</script>
 <!-- ===== آخر بيانات الشغل: متعدّلش تحت السطر ده ===== -->
 
 <title>عبدالرحمن وليد — فيديو وتصميم</title>
@@ -99,16 +189,21 @@
     /* شكل صورة الشغل: 4 / 3 هو الحالي، 1 / 1 مربع وأطول، 3 / 4 أطول واحد */
     --abw-media-ratio: 4 / 3;
 
-    /* نقشة المربعات — على قسم البداية بس: خطوط، من غير نقط */
+    /* نقشة المربعات — على الهيرو و«مكان الشغل» وقسم التواصل */
     --abw-sq-size: 32px;           /* المسافة بين الخطوط */
     --abw-sq-color: #17150f;       /* لون الخطوط */
     --abw-sq-opacity: 0.08;        /* قوّتها — 0 = تشيلها خالص */
 
-    /* نقشة النقط — على قسم «شغلي» بس: نقط، من غير خطوط */
+    /* نقشة النقط — على «عنّي» وقسم الأدوات والفوتر */
     --abw-dot-gap: 18px;           /* المسافة بين النقط */
     --abw-dot-r: 1.2px;            /* نصف قطر النقطة */
     --abw-dot-color: #17150f;      /* لون النقط */
     --abw-dot-opacity: 0.14;       /* قوّتها — 0 = تشيلها خالص */
+
+    /* زرار فاتح / ليلي اللي في أول الصفحة.
+       الاختيار بيتحفظ في المتصفح، وأول زيارة بتمشي على إعداد الجهاز. */
+    --abw-theme-btn-display: inline-flex;  /* none = الزرار يختفي خالص */
+    --abw-theme-btn-size: 12px;            /* حجم خط الزرار */
 }
 
 /* ==========================================================
@@ -116,7 +211,7 @@
    على الوضع الليلي. الألوان بس اللي بتتغيّر هنا.
    ========================================================== */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
         color-scheme: dark;
 
         --abw-tint-1: #14120e;
@@ -143,6 +238,33 @@
         --abw-dot-opacity: 0.09;
     }
 }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --abw-tint-1: #14120e;
+    --abw-paper: #211d17;
+    --abw-tint-2: #191611;
+    --abw-ink: #f2ecdd;
+    --abw-ink-2: #c0b49c;
+    --abw-ink-3: #918873;
+    --abw-shadow: #d9d0bc;
+
+    --abw-dark: #0b0a07;
+    --abw-dark-line: #f3e6cf;
+
+    --abw-teal: #6d1a13;
+    --abw-teal-deep: #5c1511;
+    --abw-cream: #fbf3e2;
+
+    --abw-dash: rgba(242, 236, 221, 0.28);
+
+    --abw-sq-color: #f2ecdd;
+    --abw-sq-opacity: 0.06;
+
+    --abw-dot-color: #f2ecdd;
+    --abw-dot-opacity: 0.09;
+}
+
 
 html { scroll-behavior: smooth; }
 html, body, #root { margin: 0; min-height: 100%; }
@@ -168,14 +290,51 @@ body {
 .abw-contact { background: var(--abw-teal); color: var(--abw-cream); }
 .abw-foot { background: var(--abw-paper); padding-block: 30px; }
 
+/* قسم المونتاج: كروت فيديو بنسبة 16:9 */
+.abw-montage { background: var(--abw-paper); --abw-media-ratio: 16 / 9; }
+.abw-vmedia iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.abw-vmedia.is-playable { cursor: pointer; }
+.abw-vmedia.is-noposter { background: var(--abw-tint-2); }
+.abw-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--abw-teal-deep);
+    color: var(--abw-cream);
+    border: 2px solid var(--abw-ink);
+    border-radius: 999px;
+    box-shadow: -3px 3px 0 var(--abw-shadow);
+    cursor: pointer;
+    transition: transform 140ms ease;
+}
+.abw-play:hover { transform: translate(0, -2px); }
+.abw-play-tri {
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 13px solid currentColor;
+}
+
 .abw-band { position: relative; isolation: isolate; }
 
 /* ==========================================================
    النقشة الأولى: مربعات بس — شبكة ورق، خطوط 1px في الاتجاهين.
-   على قسم البداية لوحده، ومفيش نقط خالص.
+   على الهيرو وقسم الكويز وقسم الأدوات والفوتر، ومفيش نقط خالص.
    عايز تشيلها؟ خلي --abw-sq-opacity: 0 في الإعدادات فوق.
    ========================================================== */
-.abw-hero::before {
+.abw-hero::before,
+.abw-quiz::before,
+.abw-tools::before,
+.abw-foot::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -190,10 +349,14 @@ body {
 
 /* ==========================================================
    النقشة التانية: نقط بس — من غير أي خطوط.
-   على قسم «شغلي» لوحده.
+   على «عنّي» و«مكان الشغل» وقسم المونتاج وقسم التواصل.
+   «مكان الشغل» بيفضل نقط دايماً حتى لو القسم اللي فوقه نقط كمان.
    عايز تشيلها؟ خلي --abw-dot-opacity: 0 في الإعدادات فوق.
    ========================================================== */
-.abw-work::before {
+.abw-about::before,
+.abw-work::before,
+.abw-montage::before,
+.abw-contact::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -204,7 +367,49 @@ body {
     background-size: var(--abw-dot-gap) var(--abw-dot-gap);
 }
 
+/* الأقسام الغامقة والحمرا ليها لون نقشة فاتح عشان تبان من غير ما تزحم. */
+.abw-tools, .abw-contact {
+    --abw-sq-color: var(--abw-cream);
+    --abw-sq-opacity: 0.09;
+    --abw-dot-color: var(--abw-cream);
+    --abw-dot-opacity: 0.10;
+}
+
 /* chips */
+/* زرار فاتح / ليلي */
+.abw-hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.abw-theme {
+    display: var(--abw-theme-btn-display);
+    align-items: center;
+    gap: 2px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 2px;
+    background: transparent;
+    color: var(--abw-ink-2);
+    font: inherit;
+    font-size: var(--abw-theme-btn-size);
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.abw-theme-opt { padding: 5px 11px 6px; border-radius: 999px; opacity: 0.6; }
+
+html[data-theme="light"] .abw-theme-opt[data-mode="light"],
+html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
+    background: var(--abw-ink);
+    color: var(--abw-tint-1);
+    opacity: 1;
+    font-weight: 600;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .abw-theme-opt[data-mode="light"] { background: transparent; color: inherit; opacity: 0.6; font-weight: 400; }
+    html:not([data-theme]) .abw-theme-opt[data-mode="dark"] { background: var(--abw-ink); color: var(--abw-tint-1); opacity: 1; font-weight: 600; }
+}
+@media (prefers-color-scheme: light) {
+    html:not([data-theme]) .abw-theme-opt[data-mode="light"] { background: var(--abw-ink); color: var(--abw-tint-1); opacity: 1; font-weight: 600; }
+}
 .abw-chip {
     display: inline-block;
     border: 1px solid currentColor;
@@ -367,6 +572,27 @@ body {
 .abw-cta-label { font-size: 12.5px; letter-spacing: 0.04em; opacity: 0.75; }
 .abw-cta-value { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
 
+/* لينكات السوشيال تحت الإيميل — بتظهر بس لما يكون فيه لينك */
+.abw-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.abw-social[hidden] { display: none; }
+.abw-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 8px;
+    border: 1px solid rgba(251, 243, 226, 0.45);
+    border-radius: 999px;
+    color: var(--abw-cream);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background 140ms ease, transform 140ms ease;
+}
+.abw-social a:hover { background: rgba(251, 243, 226, 0.1); transform: translate(0, -1px); }
+.abw-social svg { display: block; width: 17px; height: 17px; fill: currentColor; }
+.abw-mail-fallback { margin: 12px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--abw-cream); opacity: 0.72; }
+.abw-mail-fallback[hidden] { display: none; }
+
 /* footer */
 .abw-foot-line { margin: 0; font-size: 13.5px; color: var(--abw-ink-3); }
 
@@ -393,10 +619,166 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .abw-cta, .abw-card-link, .abw-hero-cta { transition: none; }
+    .abw-cta, .abw-card-link, .abw-hero-cta, .abw-play { transition: none; }
 }
 
+
+/* ==========================================================
+   الكويز القصير + تقييم الشغل
+   ========================================================== */
+.abw-quiz { background: var(--abw-tint-1); }
+.abw-quiz-card,
+.abw-rate,
+.abw-quiz-result {
+    background: var(--abw-paper);
+    border: 2px solid var(--abw-ink);
+    border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
+    box-shadow: -5px 5px 0 var(--abw-shadow);
+    padding: 20px 20px 22px;
+    margin-top: 26px;
+}
+.abw-quiz-bar { height: 6px; border-radius: 999px; background: var(--abw-dash); overflow: hidden; }
+.abw-quiz-fill { display: block; height: 100%; width: 0; background: var(--abw-teal); transition: width 220ms ease; }
+.abw-quiz-count { margin: 12px 0 0; font-size: 13px; color: var(--abw-ink-3); }
+.abw-quiz-q { margin: 6px 0 16px; font-size: 19px; line-height: 1.5; }
+.abw-quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+.abw-quiz-opt {
+    font: inherit;
+    font-size: 15.5px;
+    text-align: right;
+    padding: 12px 16px;
+    background: transparent;
+    color: var(--abw-ink);
+    border: 2px solid var(--abw-ink);
+    border-radius: 2px 16px 2px 16px;
+    cursor: pointer;
+    transition: transform 140ms ease, background 140ms ease;
+}
+.abw-quiz-opt:hover { transform: translate(0, -1px); background: var(--abw-tint-2); }
+.abw-quiz-nav { margin-top: 14px; }
+.abw-quiz-back {
+    font: inherit;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--abw-ink-2);
+    border: 1px solid var(--abw-dash);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.abw-quiz-back[hidden] { display: none; }
+.abw-quiz-result[hidden] { display: none; }
+.abw-quiz-result h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.4; }
+.abw-quiz-result p { margin: 0; font-size: 15.5px; line-height: 1.8; }
+.abw-quiz-score { margin-top: 12px !important; font-size: 13px !important; color: var(--abw-ink-3); }
+.abw-quiz-cta {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 22px 12px;
+    background: var(--abw-teal-deep);
+    color: var(--abw-cream);
+    border: 2px solid var(--abw-ink);
+    border-radius: 999px;
+    box-shadow: -4px 4px 0 var(--abw-shadow);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 140ms ease;
+}
+.abw-quiz-cta:hover { transform: translate(0, -2px); }
+/* بريف الكويز */
+.abw-brief { list-style: none; margin: 16px 0 0; padding: 0; }
+.abw-brief li { padding: 9px 0; border-bottom: 1px dashed var(--abw-dash); font-size: 14.5px; line-height: 1.7; }
+.abw-brief li:last-child { border-bottom: 0; }
+.abw-brief b { display: block; font-weight: 600; color: var(--abw-ink-2); font-size: 13.5px; }
+.abw-brief span { display: block; color: var(--abw-ink); }
+.abw-quiz-again {
+    margin-inline-start: 12px;
+    font: inherit;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    background: transparent;
+    color: var(--abw-ink-2);
+    border: 1px solid var(--abw-dash);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* تقييم الشغل */
+.abw-rate-title { margin: 0; font-size: 18px; }
+.abw-rate-lead { margin: 6px 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--abw-ink-2); }
+.abw-stars { display: flex; gap: 4px; margin: 0 0 6px; }
+.abw-star {
+    font: inherit;
+    font-size: 30px;
+    line-height: 1;
+    padding: 2px 5px;
+    background: transparent;
+    border: 0;
+    color: var(--abw-ink-3);
+    cursor: pointer;
+}
+.abw-star.is-on { color: var(--abw-teal); }
+.abw-rate-field { display: block; margin-top: 14px; }
+.abw-rate-field span { display: block; font-size: 13.5px; color: var(--abw-ink-2); margin-bottom: 6px; }
+.abw-rate textarea,
+.abw-rate input {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    background: var(--abw-tint-1);
+    color: var(--abw-ink);
+    border: 2px solid var(--abw-ink);
+    border-radius: 2px 14px 2px 14px;
+    resize: vertical;
+}
+.abw-rate-warn { margin: 8px 0 0; font-size: 13.5px; color: var(--abw-ink-2); }
+.abw-rate-warn[hidden] { display: none; }
+.abw-rate-send {
+    margin-top: 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 22px 12px;
+    background: var(--abw-teal-deep);
+    color: var(--abw-cream);
+    border: 2px solid var(--abw-ink);
+    border-radius: 999px;
+    box-shadow: -4px 4px 0 var(--abw-shadow);
+    cursor: pointer;
+    transition: transform 140ms ease;
+}
+.abw-rate-send:hover { transform: translate(0, -2px); }
+.abw-rate-fallback { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--abw-dash); }
+.abw-rate-fallback[hidden] { display: none; }
+.abw-rate-fallback p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.7; color: var(--abw-ink-2); }
+.abw-rate-fallback textarea { min-height: 130px; }
+.abw-copy-btn {
+    margin-top: 8px;
+    font: inherit;
+    font-size: 13.5px;
+    padding: 7px 16px 8px;
+    background: transparent;
+    color: var(--abw-ink);
+    border: 2px solid var(--abw-ink);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.abw-copied { margin-inline-start: 8px; font-size: 13px; color: var(--abw-teal); }
+.abw-copied[hidden] { display: none; }
 </style>
+<script>
+/* الوضع الليلي: بيقرأ اختياره المحفوظ قبل ما الصفحة ترسم، عشان مفيش وميض */
+(function () {
+  try {
+    var s = localStorage.getItem('abw-theme');
+    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', (s === 'dark' || s === 'light') ? s : (d ? 'dark' : 'light'));
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div class="abw-page">
@@ -405,7 +787,13 @@ body {
   <div class="abw-inner">
     <div class="abw-hero-grid">
       <div class="abw-hero-text">
-        <span class="abw-chip">شغل شخصي</span>
+        <div class="abw-hero-tags">
+          <span class="abw-chip">شغل شخصي</span>
+          <button class="abw-theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الليلي">
+            <span class="abw-theme-opt" data-mode="light">فاتح</span>
+            <span class="abw-theme-opt" data-mode="dark">ليلي</span>
+          </button>
+        </div>
         <h1 class="abw-name">عبدالرحمن وليد</h1>
         <p class="abw-hero-line">فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.</p>
         <!-- زرار تحت الاسم: النص اللي جوه الوسم ده هو اللي بيتغيّر -->
@@ -468,7 +856,108 @@ body {
       </article>
     </div>
 
+    <div class="abw-rate" id="abw-rate">
+      <h3 class="abw-rate-title">قيّم الشغل</h3>
+      <p class="abw-rate-lead">خمس نجوم، وكلمة تقولي محتاج تحسين إيه.</p>
+
+      <div class="abw-stars" id="abw-stars" role="group" aria-label="تقييم من خمس نجوم">
+        <button class="abw-star" type="button" data-v="1" aria-label="نجمة ١" aria-pressed="false">★</button>
+        <button class="abw-star" type="button" data-v="2" aria-label="نجمتين" aria-pressed="false">★</button>
+        <button class="abw-star" type="button" data-v="3" aria-label="تلات نجوم" aria-pressed="false">★</button>
+        <button class="abw-star" type="button" data-v="4" aria-label="أربع نجوم" aria-pressed="false">★</button>
+        <button class="abw-star" type="button" data-v="5" aria-label="خمس نجوم" aria-pressed="false">★</button>
+      </div>
+
+      <label class="abw-rate-field">
+        <span>محتاج تحسين إيه؟</span>
+        <textarea id="abw-rate-text" rows="3" placeholder="اكتب اللي في دماغك…"></textarea>
+      </label>
+
+      <label class="abw-rate-field">
+        <span>اسمك أو إيميلك (اختياري)</span>
+        <input id="abw-rate-name" type="text" placeholder="اختياري">
+      </label>
+
+      <button class="abw-rate-send" type="button" id="abw-rate-send">ابعت التقييم</button>
+      <p class="abw-rate-warn" id="abw-rate-warn" hidden>اختار عدد النجوم الأول.</p>
+
+      <div class="abw-rate-fallback" id="abw-rate-fallback" hidden>
+        <p>التقييم بيروح على الإيميل. لو ميلك مفتحش، انسخ الكلام ده وابعته على abdowaleedmo2007@gmail.com:</p>
+        <textarea id="abw-rate-copy" readonly rows="6"></textarea>
+        <button class="abw-copy-btn" type="button" id="abw-rate-copybtn">انسخ الكلام</button>
+        <span class="abw-copied" id="abw-rate-copied" hidden>اتنسخ</span>
+      </div>
+    </div>
+
     <p class="abw-note">المساحات دي بتتحدّث من أول الملف: العنوان والوصف واللينك والصورة.</p>
+  </div>
+</section>
+
+<section class="abw-band abw-quiz" id="quiz">
+  <div class="abw-inner">
+    <span class="abw-chip">كويز سريع</span>
+    <h2 class="abw-heading">نبدأ؟</h2>
+    <p class="abw-lead">لو ناوي نبدأ، جاوب خمس أسئلة قصيرة وأنا أجهّز البريف معاك.</p>
+
+    <div class="abw-quiz-card" id="abw-quiz">
+      <div class="abw-quiz-bar"><span class="abw-quiz-fill" id="abw-quiz-fill"></span></div>
+      <p class="abw-quiz-count" id="abw-quiz-count">سؤال ١ من ٦</p>
+      <h3 class="abw-quiz-q" id="abw-quiz-q">هتبدأ معانا دلوقتي؟</h3>
+      <div class="abw-quiz-opts" id="abw-quiz-opts">
+        <button class="abw-quiz-opt" type="button">أيوه</button>
+        <button class="abw-quiz-opt" type="button">مش دلوقتي</button>
+      </div>
+      <div class="abw-quiz-nav">
+        <button class="abw-quiz-back" type="button" id="abw-quiz-back" hidden>رجوع</button>
+      </div>
+    </div>
+
+    <div class="abw-quiz-result" id="abw-quiz-result" hidden></div>
+
+    <noscript>
+      <p class="abw-note">الكويز محتاج جافاسكريبت. لو مش شغال، ابعتلي على الإيميل اللي تحت على طول.</p>
+    </noscript>
+  </div>
+</section>
+
+<section class="abw-band abw-montage" id="montage">
+  <div class="abw-inner">
+    <span class="abw-chip">فيديو</span>
+    <h2 class="abw-heading">المونتاج</h2>
+    <p class="abw-lead">تقطيع وترتيب، صوت وموسيقى، وتصدير جاهز للنشر.</p>
+
+    <div class="abw-grid" id="abw-montage-grid">
+      <article class="abw-card abw-vcard">
+        <div class="abw-card-media abw-vmedia">
+          <span class="abw-card-empty">مكان الفيديو</span>
+        </div>
+        <div class="abw-card-body">
+          <h3 class="abw-card-title">مونتاج ريلز</h3>
+          <p class="abw-card-desc">فيديو قصير جاهز للنشر</p>
+          <span class="abw-card-nolink">الفيديو هنا</span>
+        </div>
+      </article>
+      <article class="abw-card abw-vcard">
+        <div class="abw-card-media abw-vmedia">
+          <span class="abw-card-empty">مكان الفيديو</span>
+        </div>
+        <div class="abw-card-body">
+          <h3 class="abw-card-title">إعلان قصير</h3>
+          <p class="abw-card-desc">إعلان لمنتج أو خدمة</p>
+          <span class="abw-card-nolink">الفيديو هنا</span>
+        </div>
+      </article>
+      <article class="abw-card abw-vcard">
+        <div class="abw-card-media abw-vmedia">
+          <span class="abw-card-empty">مكان الفيديو</span>
+        </div>
+        <div class="abw-card-body">
+          <h3 class="abw-card-title">فيديو يوتيوب</h3>
+          <p class="abw-card-desc">مونتاج طويل بتقطيع وترتيب</p>
+          <span class="abw-card-nolink">الفيديو هنا</span>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -499,10 +988,12 @@ body {
     <span class="abw-chip">تواصل</span>
     <h2 class="abw-heading">عندك شغل؟</h2>
     <p class="abw-lead">أسهل طريقة توصلني: إيميل.</p>
-    <a class="abw-cta" href="mailto:abdowaleedmo2007@gmail.com">
-      <span class="abw-cta-label">الإيميل</span>
-      <span class="abw-cta-value" dir="ltr"><bdi>abdowaleedmo2007@gmail.com</bdi></span>
-    </a>
+    <div class="abw-social" id="abw-social" hidden></div>
+    <p class="abw-mail-fallback" id="abw-mail-fallback" hidden></p>
+
+    <noscript>
+      <p class="abw-mail-fallback">الإيميل: <span dir="ltr"><bdi>abdowaleedmo2007@gmail.com</bdi></span></p>
+    </noscript>
   </div>
 </section>
 
@@ -605,6 +1096,525 @@ body {
 
   grid.textContent = '';
   grid.appendChild(frag);
+})();
+</script>
+<script>
+/* قسم المونتاج: كل كارت بيقرا لينك يوتيوب من سطر «اللينك» وصورة الغلاف من سطر «الصورة».
+   لينك يوتيوب = كارت بيفتح مشغّل يوتيوب جوّه الصفحة. لينك تاني = زرار «شوف الشغل». */
+(function () {
+  var box = document.getElementById('abw-montage-data');
+  var grid = document.getElementById('abw-montage-grid');
+  if (!box || !grid) return;
+
+  var raw = box.textContent || '';
+  var blocks = raw.split(/^[ \t]*-{3,}[ \t]*$/m);
+  var entries = [];
+
+  for (var i = 0; i < blocks.length; i++) {
+    var lines = blocks[i].split('\n');
+    var entry = { title: '', desc: '', link: '', image: '' };
+    var found = false;
+    for (var j = 0; j < lines.length; j++) {
+      var m = lines[j].match(/^\s*(العنوان|الوصف|اللينك|الرابط|اليوتيوب|الصورة|الصوره)\s*:\s*(.*)$/);
+      if (!m) continue;
+      var key = m[1];
+      var val = m[2].replace(/\s+$/, '');
+      if (key === 'العنوان') { entry.title = val; found = true; }
+      else if (key === 'الوصف') { entry.desc = val; found = true; }
+      else if (key === 'اللينك' || key === 'الرابط' || key === 'اليوتيوب') { entry.link = val; found = true; }
+      else { entry.image = val; found = true; }
+    }
+    if (found && (entry.title || entry.desc || entry.link || entry.image)) entries.push(entry);
+  }
+
+  if (!entries.length) return;
+
+  function ytId(u) {
+    if (!u) return '';
+    var m = u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+    return '';
+  }
+
+  var frag = document.createDocumentFragment();
+
+  entries.forEach(function (e) {
+    var card = document.createElement('article');
+    card.className = 'abw-card abw-vcard';
+
+    var media = document.createElement('div');
+    media.className = 'abw-card-media abw-vmedia';
+
+    var empty = document.createElement('span');
+    empty.className = 'abw-card-empty';
+    empty.textContent = 'مكان الفيديو';
+    media.appendChild(empty);
+
+    if (e.image) {
+      var img = document.createElement('img');
+      img.src = e.image;
+      img.alt = e.title || '';
+      img.loading = 'lazy';
+      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+      media.appendChild(img);
+    }
+
+    var id = ytId(e.link);
+
+    if (id) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'abw-play';
+      btn.setAttribute('aria-label', 'شغّل الفيديو: ' + (e.title || 'فيديو'));
+      var tri = document.createElement('span');
+      tri.className = 'abw-play-tri';
+      tri.setAttribute('aria-hidden', 'true');
+      btn.appendChild(tri);
+      btn.addEventListener('click', function () {
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+        frame.title = e.title || 'فيديو';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        media.textContent = '';
+        media.appendChild(frame);
+      });
+      media.appendChild(btn);
+      media.classList.add('is-playable');
+      if (!e.image) {
+        if (empty.parentNode) empty.parentNode.removeChild(empty);
+        media.classList.add('is-noposter');
+      }
+    }
+
+    card.appendChild(media);
+
+    var body = document.createElement('div');
+    body.className = 'abw-card-body';
+
+    var h = document.createElement('h3');
+    h.className = 'abw-card-title';
+    h.textContent = e.title || 'فيديو جديد';
+    body.appendChild(h);
+
+    if (e.desc) {
+      var p = document.createElement('p');
+      p.className = 'abw-card-desc';
+      p.textContent = e.desc;
+      body.appendChild(p);
+    }
+
+    if (id) {
+      var yt = document.createElement('a');
+      yt.className = 'abw-card-link';
+      yt.href = 'https://www.youtube.com/watch?v=' + id;
+      yt.target = '_blank';
+      yt.rel = 'noopener';
+      yt.textContent = 'شوف على يوتيوب';
+      body.appendChild(yt);
+    } else if (e.link) {
+      var href = e.link;
+      if (!/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = 'https://' + href;
+      var a = document.createElement('a');
+      a.className = 'abw-card-link';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'شوف الشغل';
+      body.appendChild(a);
+    } else {
+      var nl = document.createElement('span');
+      nl.className = 'abw-card-nolink';
+      nl.textContent = 'الفيديو هنا';
+      body.appendChild(nl);
+    }
+
+    card.appendChild(body);
+    frag.appendChild(card);
+  });
+
+  grid.textContent = '';
+  grid.appendChild(frag);
+})();
+</script>
+<script>
+/* الكويز: أول سؤال بوابة. «أيوه» = باقي الأسئلة وبعدها بريف جاهز في إيميل،
+   «مش دلوقتي» = رسالة شكر بس. مفيش سيرفر ومفيش تخزين. */
+(function () {
+  var qbox = document.getElementById('abw-quiz-data');
+  var tbox = document.getElementById('abw-quiz-thanks');
+  var card = document.getElementById('abw-quiz');
+  var elRes = document.getElementById('abw-quiz-result');
+  if (!qbox || !card || !elRes) return;
+
+  var MAIL = 'abdowaleedmo2007@gmail.com';
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+
+  var qs = [];
+  qbox.textContent.split(/^[ \t]*-{3,}[ \t]*$/m).forEach(function (block) {
+    var q = { text: '', opts: [] };
+    block.split('\n').forEach(function (line) {
+      var m;
+      if ((m = line.match(/^\s*السؤال\s*:\s*(.+)$/))) { q.text = m[1].trim(); return; }
+      if ((m = line.match(/^\s*إجابة\s*:\s*(.+)$/))) q.opts.push(m[1].trim());
+    });
+    if (q.text && q.opts.length) qs.push(q);
+  });
+  if (qs.length < 2) return;
+
+  var thanks = { title: 'شكراً إنك موجود هنا', body: '' };
+  if (tbox) {
+    var tl = tbox.textContent.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l; });
+    if (tl[0]) thanks.title = tl[0];
+    if (tl[1]) thanks.body = tl.slice(1).join(' ');
+  }
+
+  var elQ = document.getElementById('abw-quiz-q');
+  var elOpts = document.getElementById('abw-quiz-opts');
+  var elCount = document.getElementById('abw-quiz-count');
+  var elFill = document.getElementById('abw-quiz-fill');
+  var elBack = document.getElementById('abw-quiz-back');
+
+  var idx = 0, picks = [];
+
+  function draw() {
+    var q = qs[idx];
+    elCount.textContent = 'سؤال ' + ar(idx + 1) + ' من ' + ar(qs.length);
+    elFill.style.width = Math.round(idx / qs.length * 100) + '%';
+    elQ.textContent = q.text;
+    elOpts.textContent = '';
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'abw-quiz-opt';
+      b.textContent = o;
+      b.addEventListener('click', function () { pick(i); });
+      elOpts.appendChild(b);
+    });
+    elBack.hidden = idx === 0;
+  }
+
+  function hideCard() {
+    card.hidden = true;
+    card.style.display = 'none';
+  }
+
+  function reset() {
+    idx = 0;
+    picks = [];
+    elRes.hidden = true;
+    elRes.textContent = '';
+    card.hidden = false;
+    card.style.display = '';
+    draw();
+  }
+
+  function restartButton() {
+    var again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'abw-quiz-again';
+    again.textContent = 'ابدأ من الأول';
+    again.addEventListener('click', reset);
+    return again;
+  }
+
+  function pick(i) {
+    picks[idx] = i;
+    if (idx === 0 && i !== 0) { showThanks(); return; }
+    idx++;
+    if (idx < qs.length) { draw(); return; }
+    showBrief();
+  }
+
+  function showThanks() {
+    hideCard();
+    elRes.textContent = '';
+    var h = document.createElement('h3');
+    h.textContent = thanks.title;
+    elRes.appendChild(h);
+    if (thanks.body) {
+      var p = document.createElement('p');
+      p.textContent = thanks.body;
+      elRes.appendChild(p);
+    }
+    elRes.hidden = false;
+  }
+
+  function showBrief() {
+    hideCard();
+    elRes.textContent = '';
+
+    var h = document.createElement('h3');
+    h.textContent = 'البريف جاهز';
+    elRes.appendChild(h);
+
+    var p = document.createElement('p');
+    p.textContent = 'دي إجاباتك. دوس على الزرار وهتفتح في برنامج الإيميل، ولو مفتحش هتلاقي البريف تحت جاهز للنسخ.';
+    elRes.appendChild(p);
+
+    var list = document.createElement('ul');
+    list.className = 'abw-brief';
+    var body = 'سلام عبدالرحمن،\n\nده بريف من الموقع:\n\n';
+    for (var i = 1; i < qs.length; i++) {
+      var answer = qs[i].opts[picks[i]] || '';
+      var li = document.createElement('li');
+      var qq = document.createElement('b');
+      qq.textContent = qs[i].text;
+      var aa = document.createElement('span');
+      aa.textContent = answer;
+      li.appendChild(qq);
+      li.appendChild(aa);
+      list.appendChild(li);
+      body += '• ' + qs[i].text + '\n   ' + answer + '\n';
+    }
+    body += '\nاسمي: \nوسيلة تواصل: \n\nمن صفحة: ' + location.href;
+    elRes.appendChild(list);
+
+    var href = 'mailto:' + MAIL
+      + '?subject=' + encodeURIComponent('بريف شغل من الموقع')
+      + '&body=' + encodeURIComponent(body);
+
+    var fb = document.createElement('div');
+    fb.className = 'abw-rate-fallback';
+    fb.hidden = true;
+    var fp = document.createElement('p');
+    fp.textContent = 'لو ميلك مفتحش، انسخ البريف ده وابعته على abdowaleedmo2007@gmail.com:';
+    fb.appendChild(fp);
+    var ta = document.createElement('textarea');
+    ta.readOnly = true;
+    ta.rows = 8;
+    ta.value = body;
+    fb.appendChild(ta);
+    var cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'abw-copy-btn';
+    cb.textContent = 'انسخ البريف';
+    fb.appendChild(cb);
+    var done = document.createElement('span');
+    done.className = 'abw-copied';
+    done.hidden = true;
+    done.textContent = 'اتنسخ';
+    fb.appendChild(done);
+
+    var a = document.createElement('a');
+    a.className = 'abw-quiz-cta';
+    a.href = href;
+    a.textContent = 'ابعت البريف في إيميل';
+    a.addEventListener('click', function () { fb.hidden = false; });
+    elRes.appendChild(a);
+    elRes.appendChild(fb);
+
+    cb.addEventListener('click', function () {
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (!ok && navigator.clipboard) { navigator.clipboard.writeText(ta.value); }
+      done.hidden = false;
+      setTimeout(function () { done.hidden = true; }, 2000);
+    });
+
+    elRes.appendChild(restartButton());
+    elRes.hidden = false;
+  }
+
+  elBack.addEventListener('click', function () {
+    if (idx === 0) return;
+    idx--;
+    draw();
+  });
+
+  draw();
+})();
+</script>
+
+<script>
+/* تقييم الشغل: بيجهّز إيميل جاهز للعميل، ولو الميل مفتحش بيديله كلام ينسخه. */
+(function () {
+  var box = document.getElementById('abw-rate');
+  if (!box) return;
+  var MAIL = 'abdowaleedmo2007@gmail.com';
+  var stars = [].slice.call(box.querySelectorAll('.abw-star'));
+  var text = document.getElementById('abw-rate-text');
+  var name = document.getElementById('abw-rate-name');
+  var send = document.getElementById('abw-rate-send');
+  var warn = document.getElementById('abw-rate-warn');
+  var fb = document.getElementById('abw-rate-fallback');
+  var copy = document.getElementById('abw-rate-copy');
+  var copyBtn = document.getElementById('abw-rate-copybtn');
+  var copied = document.getElementById('abw-rate-copied');
+  var rating = 0;
+
+  function paint() {
+    stars.forEach(function (s, i) {
+      var on = i < rating;
+      if (on) s.classList.add('is-on'); else s.classList.remove('is-on');
+      s.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  stars.forEach(function (s, i) {
+    s.addEventListener('click', function () {
+      rating = i + 1;
+      warn.hidden = true;
+      paint();
+    });
+  });
+  paint();
+
+  function compose() {
+    var out = 'التقييم: ' + rating + ' من ٥\n';
+    var t = text.value.trim();
+    var n = name.value.trim();
+    if (t) out += 'محتاج تحسين إيه: ' + t + '\n';
+    if (n) out += 'الاسم/التواصل: ' + n + '\n';
+    out += 'من صفحة: ' + location.href;
+    return out;
+  }
+
+  send.addEventListener('click', function () {
+    if (!rating) { warn.hidden = false; stars[0].focus(); return; }
+    var body = compose();
+    copy.value = body;
+    fb.hidden = false;
+    window.location.href = 'mailto:' + MAIL
+      + '?subject=' + encodeURIComponent('تقييم الموقع')
+      + '&body=' + encodeURIComponent(body);
+  });
+
+  copyBtn.addEventListener('click', function () {
+    copy.focus();
+    copy.select();
+    if (copy.setSelectionRange) copy.setSelectionRange(0, copy.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(copy.value); }
+    copied.hidden = false;
+    setTimeout(function () { copied.hidden = true; }, 2000);
+  });
+})();
+</script>
+
+<script>
+/* لينكات السوشيال: كل سطر في البلوك اللي فوق = شبكة ولينك. من غير لينك مش بتظهر. */
+(function () {
+  var box = document.getElementById('abw-social-data');
+  var wrap = document.getElementById('abw-social');
+  if (!box || !wrap) return;
+
+  var NET = {
+    'إيميل': { label: 'إيميل', mail: true, d: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z' },
+    'ايميل': { label: 'إيميل', mail: true, d: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z' },
+    'email': { label: 'إيميل', mail: true, d: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z' },
+    'فيسبوك': { label: 'فيسبوك', d: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' },
+    'facebook': { label: 'فيسبوك', d: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' },
+    'انستجرام': { label: 'انستجرام', d: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
+    'instagram': { label: 'انستجرام', d: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
+    'واتساب': { label: 'واتساب', d: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z' },
+    'whatsapp': { label: 'واتساب', d: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z' }
+  };
+
+  var made = 0;
+  box.textContent.split('\n').forEach(function (line) {
+    var m = line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
+    if (!m) return;
+    var key = m[1].trim();
+    var url = m[2].trim();
+    var net = NET[key] || NET[key.toLowerCase()];
+    if (!net || !url) return;
+
+    var a = document.createElement('a');
+    if (net.mail) {
+      a.href = /^mailto:/i.test(url) ? url : 'mailto:' + url;
+    } else {
+      a.href = /^(https?:\/\/|mailto:|tel:)/i.test(url) ? url : 'https://' + url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', net.d);
+    svg.appendChild(path);
+    a.appendChild(svg);
+
+    var sp = document.createElement('span');
+    sp.textContent = net.label;
+    a.appendChild(sp);
+
+    wrap.appendChild(a);
+    made++;
+  });
+
+  if (made) wrap.hidden = false;
+
+  var mailLine = document.getElementById('abw-mail-fallback');
+  var mailAddr = '';
+  box.textContent.split('\n').forEach(function (line) {
+    var m = line.match(/^\s*(?:إيميل|ايميل|email)\s*:\s*(.*)$/i);
+    if (m && m[1].trim()) mailAddr = m[1].trim().replace(/^mailto:/i, '');
+  });
+  if (mailLine && mailAddr) {
+    mailLine.textContent = 'مش شغال عندك برنامج إيميل؟ الإيميل: ';
+    var sp = document.createElement('span');
+    sp.setAttribute('dir', 'ltr');
+    var bdi = document.createElement('bdi');
+    bdi.textContent = mailAddr;
+    sp.appendChild(bdi);
+    mailLine.appendChild(sp);
+    mailLine.hidden = false;
+  }
+})();
+</script>
+
+<script>
+/* زرار فاتح / ليلي: بيغيّر الوضع، بيحفظ الاختيار، وبيحدّث لون شريط المتصفح */
+(function () {
+  var KEY = 'abw-theme';
+  var root = document.documentElement;
+  var btn = document.querySelector('.abw-theme');
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+  var COLOR = { light: '#f7ecda', dark: '#14120e' };
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function system() {
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function paint(theme) {
+    root.setAttribute('data-theme', theme);
+    if (btn) {
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      btn.setAttribute('aria-label', theme === 'dark' ? 'الوضع الليلي شغال — اضغط للوضع الفاتح' : 'الوضع الفاتح شغال — اضغط للوضع الليلي');
+    }
+    for (var i = 0; i < metas.length; i++) {
+      metas[i].removeAttribute('media');
+      metas[i].setAttribute('content', COLOR[theme]);
+    }
+  }
+
+  paint(read() || system());
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      write(next);
+      paint(next);
+    });
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys = function (e) { if (!read()) paint(e.matches ? 'dark' : 'light'); };
+    if (mq.addEventListener) mq.addEventListener('change', onSys);
+    else if (mq.addListener) mq.addListener(onSys);
+  }
 })();
 </script>
 </body>
