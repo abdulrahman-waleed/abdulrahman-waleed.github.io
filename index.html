@@ -1188,64 +1188,72 @@ body.abw-lb-open { overflow: hidden; }
 .abw-stop-desc { margin: 6px 0 0; font-size: 12.5px; line-height: 1.75; opacity: 0.78; }
 
 /* ===== محطات بداية الجرافيك =====
-   مربعات: الصورة مالية المربع، والنص في شريط سفلي فوقها.
-   مختلفة عن محطات المونتاج (صف ورا بعضه، وخط بينهم، وكل واحدة بتنزل وتطلع). */
-.abw-begin-hero--flip .abw-begin-photo { order: 2; }
-.abw-gbegin-grid {
+   تايم لاين رأسي على الشمال، جنب الصورة الكبيرة على اليمين.
+   كل محطة: نقطة على الخط، ومربع صورة، والنص جنبه، وكل واحدة بتطفو لوحدها. */
+.abw-gline-wrap {
     display: grid;
-    gap: 22px;
-    margin-top: 40px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 26px;
+    align-items: start;
 }
-/* كل صف ليه خط رفيع فوقه، ونقطة على كل مربع ووصلة صغيرة نازلة منه */
-.abw-gsq-row {
+.abw-gline {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    padding-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-inline-start: 28px;
 }
-.abw-gsq-row::before {
+.abw-gline::before {
     content: '';
     position: absolute;
+    inset-inline-start: 5px;
     top: 10px;
-    inset-inline: 25%;
-    border-top: 1.5px solid var(--abw-ink);
-    opacity: 0.45;
+    bottom: 10px;
+    border-inline-start: 1.5px solid var(--abw-ink);
+    opacity: 0.4;
 }
-.abw-gsq-cell { position: relative; display: flex; }
-.abw-gsq-cell .abw-gsq { flex: 1; }
-.abw-gsq-cell::before {
+.abw-gline-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    will-change: transform;
+    animation: abw-gline-float 6.5s ease-in-out infinite;
+}
+.abw-gline-item:nth-child(2) { animation-delay: -1.6s; }
+.abw-gline-item:nth-child(3) { animation-delay: -3.2s; }
+.abw-gline-item:nth-child(4) { animation-delay: -4.8s; }
+@media (prefers-reduced-motion: reduce) {
+    .abw-gline-item { animation: none; }
+}
+@keyframes abw-gline-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.abw-gline-item::before {
     content: '';
     position: absolute;
-    top: -21.5px;
-    left: 50%;
+    inset-inline-start: -28px;
+    top: 50%;
     width: 11px;
     height: 11px;
-    margin-left: -5.5px;
+    margin-top: -5.5px;
     border-radius: 50%;
     background: var(--abw-ink);
 }
-.abw-gsq-cell::after {
-    content: '';
-    position: absolute;
-    top: -10.5px;
-    left: 50%;
-    height: 10.5px;
-    border-inline-start: 1.5px solid var(--abw-ink);
-    opacity: 0.45;
-}
-.abw-gsq {
+.abw-gthumb {
     position: relative;
-    display: flex;
-    align-items: flex-end;
-    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
     background: var(--abw-tint-2);
     border: 2px solid var(--abw-ink);
-    border-radius: var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm);
-    box-shadow: -5px 5px 0 var(--abw-shadow);
+    border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
+    box-shadow: -4px 4px 0 var(--abw-shadow);
     overflow: hidden;
 }
-.abw-gsq img {
+.abw-gthumb img {
     position: absolute;
     inset: 0;
     display: block;
@@ -1253,61 +1261,25 @@ body.abw-lb-open { overflow: hidden; }
     height: 100%;
     object-fit: cover;
 }
-.abw-gsq-num {
-    position: absolute;
-    top: 8px;
-    inset-inline-start: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--abw-paper);
-    border: 1.5px solid var(--abw-ink);
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
-}
-.abw-gsq-body {
-    position: relative;
-    width: 100%;
-    padding: 9px 11px 11px;
-    background: var(--abw-paper);
-    background: color-mix(in srgb, var(--abw-paper) 92%, transparent);
-    border-top: 2px solid var(--abw-ink);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
-.abw-gsq-year {
+.abw-gthumb .abw-card-empty { inset: 6px; font-size: 10px; text-align: center; }
+.abw-gline-body { min-width: 0; }
+.abw-gline-year {
     display: block;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.05em;
     opacity: 0.6;
     margin-bottom: 3px;
 }
-.abw-gsq-title { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.45; }
-.abw-gsq-desc {
-    margin: 4px 0 0;
-    font-size: 11.5px;
-    line-height: 1.65;
-    opacity: 0.78;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.abw-gsq { transition: transform 220ms ease, box-shadow 220ms ease; }
-.abw-gsq:hover { transform: translateY(-3px); box-shadow: -6px 7px 0 var(--abw-shadow); }
+.abw-gline-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.abw-gline-desc { margin: 5px 0 0; font-size: 13px; line-height: 1.7; opacity: 0.78; }
+
 @media (min-width: 768px) {
-    .abw-gbegin-grid { gap: 28px; }
-    .abw-gsq-row { gap: 18px; }
-    .abw-gsq-body { padding: 11px 13px 13px; }
-    .abw-gsq-num { width: 28px; height: 28px; font-size: 13.5px; top: 10px; inset-inline-start: 10px; }
-    .abw-gsq-year { font-size: 11.5px; }
-    .abw-gsq-title { font-size: 15px; }
-    .abw-gsq-desc { font-size: 12.5px; }
+    .abw-gline-wrap { grid-template-columns: 1fr 1fr; gap: 34px; }
+    .abw-gline { gap: 24px; }
+    .abw-gthumb { width: 104px; height: 104px; }
+    .abw-gline-title { font-size: 16px; }
+    .abw-gline-desc { font-size: 13.5px; }
 }
 
 @media (min-width: 768px) {
@@ -1467,15 +1439,15 @@ body.abw-lb-open { overflow: hidden; }
     <h2 class="abw-heading" data-t="عنوان بداية الجرافيك">منين بدأت في الجرافيك</h2>
     <p class="abw-lead" data-t="سطر بداية الجرافيك"></p>
 
-    <div class="abw-begin-hero abw-begin-hero--flip">
+    <div class="abw-gline-wrap">
       <figure class="abw-begin-photo">
         <span class="abw-card-empty">مكان الصورة</span>
         <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
       </figure>
-      <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
+      <div class="abw-gline" id="abw-gbegin-line"></div>
     </div>
 
-    <div class="abw-gbegin-grid" id="abw-gbegin-grid"></div>
+    <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
   </div>
 </section>
 
@@ -2961,13 +2933,13 @@ body.abw-lb-open { overflow: hidden; }
 })();
 
 /* ===== محطات بداية الجرافيك =====
-   نفس بلوك البيانات، بس بيتحول لمربعات والنص فوق الصورة. */
+   نفس بلوك البيانات، بس بيتحول لتايم لاين رأسي على الشمال.
+   لو البلوك فاضي، بيعرض أربع محطات فاضية عشان يبان مكانهم. */
 (function () {
   var box = document.getElementById('abw-gbegin-data');
-  var grid = document.getElementById('abw-gbegin-grid');
-  if (!box || !grid) return;
+  var line = document.getElementById('abw-gbegin-line');
+  if (!box || !line) return;
 
-  var L = window.abwText || function (k, f) { return f; };
   var raw = box.textContent || '';
   var blocks = raw.split(/^[ \t]*-{3,}[ \t]*$/m);
   var entries = [];
@@ -2989,19 +2961,28 @@ body.abw-lb-open { overflow: hidden; }
     if (found && (e.year || e.title || e.desc || e.image)) entries.push(e);
   }
 
-  if (!entries.length) { if (grid.parentNode) grid.parentNode.removeChild(grid); return; }
+  if (!entries.length) {
+    entries = [
+      { year: '', title: '', desc: '', image: '' },
+      { year: '', title: '', desc: '', image: '' },
+      { year: '', title: '', desc: '', image: '' },
+      { year: '', title: '', desc: '', image: '' }
+    ];
+  }
 
-  var nums = ['١', '٢', '٣', '٤', '٥', '٦'];
   var frag = document.createDocumentFragment();
 
-  function makeCard(e, idx) {
-    var card = document.createElement('article');
-    card.className = 'abw-gsq';
+  entries.forEach(function (e) {
+    var item = document.createElement('div');
+    item.className = 'abw-gline-item';
+
+    var thumb = document.createElement('div');
+    thumb.className = 'abw-gthumb';
 
     var empty = document.createElement('span');
     empty.className = 'abw-card-empty';
-    empty.textContent = L('مفيش صورة', 'مفيش صورة');
-    card.appendChild(empty);
+    empty.textContent = 'مكان الصورة';
+    thumb.appendChild(empty);
 
     if (e.image) {
       var img = document.createElement('img');
@@ -3009,55 +2990,38 @@ body.abw-lb-open { overflow: hidden; }
       img.alt = e.title || '';
       img.loading = 'lazy';
       img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
-      card.appendChild(img);
+      thumb.appendChild(img);
     }
-
-    var n = document.createElement('span');
-    n.className = 'abw-gsq-num';
-    n.setAttribute('aria-hidden', 'true');
-    n.textContent = nums[idx] || String(idx + 1);
-    card.appendChild(n);
+    item.appendChild(thumb);
 
     var body = document.createElement('div');
-    body.className = 'abw-gsq-body';
+    body.className = 'abw-gline-body';
 
     if (e.year) {
       var y = document.createElement('span');
-      y.className = 'abw-gsq-year';
+      y.className = 'abw-gline-year';
       y.textContent = e.year;
       body.appendChild(y);
     }
     if (e.title) {
       var h = document.createElement('h3');
-      h.className = 'abw-gsq-title';
+      h.className = 'abw-gline-title';
       h.textContent = e.title;
       body.appendChild(h);
     }
     if (e.desc) {
       var d = document.createElement('p');
-      d.className = 'abw-gsq-desc';
+      d.className = 'abw-gline-desc';
       d.textContent = e.desc;
       body.appendChild(d);
     }
 
-    card.appendChild(body);
-    return card;
-  }
+    item.appendChild(body);
+    frag.appendChild(item);
+  });
 
-  for (var r = 0; r < entries.length; r += 2) {
-    var row = document.createElement('div');
-    row.className = 'abw-gsq-row';
-    for (var c = r; c < r + 2 && c < entries.length; c++) {
-      var cell = document.createElement('div');
-      cell.className = 'abw-gsq-cell';
-      cell.appendChild(makeCard(entries[c], c));
-      row.appendChild(cell);
-    }
-    frag.appendChild(row);
-  }
-
-  grid.textContent = '';
-  grid.appendChild(frag);
+  line.textContent = '';
+  line.appendChild(frag);
 })();
 </script>
 
