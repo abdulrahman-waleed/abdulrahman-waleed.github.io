@@ -943,6 +943,92 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 .abw-copied { margin-inline-start: 8px; font-size: 13px; color: var(--abw-teal); }
 .abw-copied[hidden] { display: none; }
+
+/* ===== تكبير الصور =====
+   أي صورة في كروت الشغل أو صورة الهيرو: دوس عليها تفتح لوحدها كبيرة.
+   القفل: دوس في أي حتة، أو زرار ✕، أو Esc. */
+.abw-card-media:not(.abw-vmedia) img,
+.abw-portrait img { cursor: zoom-in; }
+
+.abw-zoom-hint {
+    position: absolute;
+    inset-inline-end: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--abw-ink);
+    border-radius: 999px;
+    background: var(--abw-paper);
+    color: var(--abw-ink);
+    font-size: 15px;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+}
+@media (hover: hover) {
+    .abw-card-media:hover .abw-zoom-hint { opacity: 1; transform: none; }
+}
+
+.abw-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(16, 14, 11, .97);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, visibility .18s;
+}
+.abw-lb.is-open { opacity: 1; visibility: visible; }
+.abw-lb img {
+    max-width: min(94vw, 1500px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 3px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+    transform: scale(.96);
+    transition: transform .18s ease;
+}
+.abw-lb.is-open img { transform: none; }
+.abw-lb-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .35);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.abw-lb-close:hover { background: rgba(255, 255, 255, .16); }
+.abw-lb-cap {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 12px;
+    margin: 0;
+    padding-inline: 24px;
+    text-align: center;
+    color: rgba(255, 255, 255, .82);
+    font-size: 13.5px;
+}
+.abw-lb-cap:empty { display: none; }
+body.abw-lb-open { overflow: hidden; }
 </style>
 <script>
 /* الوضع الليلي: بيقرأ اختياره المحفوظ قبل ما الصفحة ترسم، عشان مفيش وميض */
@@ -1378,7 +1464,7 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 <!-- ===== كلمات الفوتر ===== -->
 <script type="text/plain" class="abw-tblock" id="abw-foot-text">
 الفوتر: عبدالرحمن وليد — فيديو وتصميم
-سطر أخير: وصلت للموقع ده بتوفيق من الله وبمساعدة صديقي وأخويا عبدالرحمن البدري.
+سطر أخير: 
 </script>
 
 <footer class="abw-band abw-foot">
@@ -2234,6 +2320,94 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
     clearTimeout(hideTimer);
     float.classList.remove('is-on');
   }, { passive: true });
+})();
+</script>
+
+<script>
+/* ===== تكبير الصور =====
+   دوس على أي صورة في كروت الشغل أو صورة الهيرو تفتح لوحدها كبيرة.
+   القفل: دوس في أي حتة، أو ✕، أو Esc. */
+(function () {
+  var SEL = '.abw-card-media:not(.abw-vmedia) img, .abw-portrait img';
+
+  var lb = document.createElement('div');
+  lb.className = 'abw-lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'صورة مكبّرة');
+
+  var big = document.createElement('img');
+  big.alt = '';
+
+  var cap = document.createElement('p');
+  cap.className = 'abw-lb-cap';
+
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'abw-lb-close';
+  close.setAttribute('aria-label', 'اقفل الصورة');
+  close.textContent = '✕';
+
+  lb.appendChild(big);
+  lb.appendChild(cap);
+  lb.appendChild(close);
+  document.body.appendChild(lb);
+
+  var lastFocus = null;
+
+  function open(src, alt) {
+    big.src = src;
+    big.alt = alt || '';
+    cap.textContent = alt || '';
+    lastFocus = document.activeElement;
+    lb.classList.add('is-open');
+    document.body.classList.add('abw-lb-open');
+    try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+  }
+
+  function shut() {
+    lb.classList.remove('is-open');
+    document.body.classList.remove('abw-lb-open');
+    big.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    if (t.closest('.abw-lb')) { shut(); return; }
+
+    if (t.tagName !== 'IMG' || !t.matches(SEL) || !t.naturalWidth) return;
+    ev.preventDefault();
+    open(t.currentSrc || t.src, t.getAttribute('alt'));
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Escape' || ev.key === 'Esc') && lb.classList.contains('is-open')) {
+      ev.preventDefault();
+      shut();
+    }
+  });
+
+  /* علامة صغيرة بتظهر لما تقف بالماوس على صورة فيها */
+  function hint() {
+    var medias = document.querySelectorAll('.abw-card-media:not(.abw-vmedia)');
+    for (var i = 0; i < medias.length; i++) {
+      var m = medias[i];
+      var img = m.querySelector('img');
+      if (!img || !img.naturalWidth || m.querySelector('.abw-zoom-hint')) continue;
+      var b = document.createElement('span');
+      b.className = 'abw-zoom-hint';
+      b.setAttribute('aria-hidden', 'true');
+      b.textContent = '⤢';
+      m.appendChild(b);
+    }
+  }
+  window.addEventListener('load', hint);
+  setTimeout(hint, 1200);
 })();
 </script>
 
