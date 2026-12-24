@@ -1029,6 +1029,169 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 .abw-lb-cap:empty { display: none; }
 body.abw-lb-open { overflow: hidden; }
+
+/* ===== عداد الزيارات =====
+   خانة صغيرة في آخر الشريط، بعد فاتح / ليلي. الرقم بيزيد لوحده مع كل زيارة. */
+.abw-nav .abw-theme { margin-inline-start: auto; }
+.abw-views {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--abw-ink-2);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+}
+.abw-views[hidden] { display: none; }
+.abw-views svg {
+    width: 13px;
+    height: 13px;
+    display: block;
+    opacity: .7;
+}
+.abw-views-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.abw-views-lbl { opacity: .75; }
+@media (max-width: 480px) {
+    .abw-views { padding: 4px 7px 5px; gap: 4px; }
+    .abw-views-lbl { display: none; }
+    .abw-nav-inner { padding-inline: 10px; gap: 5px; }
+    .abw-nav-link { padding: 5px 7px 6px; font-size: 11.5px; }
+    .abw-nav .abw-theme { padding: 3px 6px; }
+}
+
+/* ===== قسم البداية =====
+   صورة كبيرة على جنب، والحكاية على الجنب التاني،
+   وتحتها صف محطات: كل محطة صورة + سنة + سطر. */
+.abw-begin { background: var(--abw-tint-1); }
+.abw-begin-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 24px;
+    align-items: center;
+}
+.abw-begin-photo {
+    position: relative;
+    margin: 0;
+    aspect-ratio: var(--abw-media-ratio, 4 / 3);
+    background: var(--abw-tint-2);
+    border: 2px solid var(--abw-ink);
+    border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
+    box-shadow: -8px 8px 0 var(--abw-yellow);
+    overflow: hidden;
+}
+.abw-begin-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.abw-begin-story { margin: 0; font-size: 17px; line-height: 1.95; }
+
+/* المحطات منفصلة عن بعض، وفوقهم خط رفيع متواصل بنقطة على كل محطة
+   ووصلة صغيرة نازلة من النقطة للكارت — عشان تتحس كسلسلة واحدة. */
+.abw-begin-strip {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    row-gap: 46px;
+    margin-top: 22px;
+    padding-top: 26px;
+    perspective: 1100px;
+}
+.abw-begin-strip::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    inset-inline: 25%;
+    border-top: 1.5px solid var(--abw-ink);
+    opacity: 0.45;
+}
+.abw-stop-wrap {
+    position: relative;
+    display: flex;
+    padding-top: var(--abw-drop, 0px);
+}
+/* واحدة تنزل وواحدة تطلع، بالتناوب */
+.abw-stop-wrap:nth-child(even) { --abw-drop: 26px; }
+.abw-stop-wrap .abw-stop {
+    will-change: transform;
+    animation: abw-card-float 7s ease-in-out infinite;
+}
+.abw-stop-wrap:nth-child(2n) .abw-stop { animation-delay: -1.8s; animation-duration: 8s; }
+.abw-stop-wrap:nth-child(3n) .abw-stop { animation-delay: -3.6s; animation-duration: 6.4s; }
+.abw-stop-wrap:nth-child(4n) .abw-stop { animation-delay: -5.1s; }
+@media (prefers-reduced-motion: reduce) {
+    .abw-stop-wrap .abw-stop { animation: none; }
+}
+.abw-stop-wrap::before {
+    content: '';
+    position: absolute;
+    top: -21.5px;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
+    border-radius: 50%;
+    background: var(--abw-ink);
+}
+.abw-stop-wrap::after {
+    content: '';
+    position: absolute;
+    top: -10.5px;
+    left: 50%;
+    height: calc(10.5px + var(--abw-drop, 0px));
+    border-inline-start: 1.5px solid var(--abw-ink);
+    opacity: 0.45;
+}
+.abw-stop {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    background: var(--abw-paper);
+    border: 2px solid var(--abw-ink);
+    border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
+    box-shadow: -4px 4px 0 var(--abw-shadow);
+    overflow: hidden;
+}
+.abw-stop-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--abw-tint-1);
+    border-bottom: 2px solid var(--abw-ink);
+}
+.abw-stop-media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.abw-stop-body { padding: 12px 13px 15px; }
+.abw-stop-year {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+    margin-bottom: 5px;
+}
+.abw-stop-title { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.abw-stop-desc { margin: 6px 0 0; font-size: 12.5px; line-height: 1.75; opacity: 0.78; }
+
+@media (min-width: 768px) {
+    .abw-begin-hero { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .abw-begin-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .abw-begin-strip::before { inset-inline: 12.5%; }
+}
 </style>
 <script>
 /* الوضع الليلي: بيقرأ اختياره المحفوظ قبل ما الصفحة ترسم، عشان مفيش وميض */
@@ -1050,6 +1213,7 @@ body.abw-lb-open { overflow: hidden; }
 مكان الشغل: Graphic Design
 المونتاج: Video Editing
 تواصل: تواصل
+عداد الزيارات: زيارة
 </script>
 
 <header class="abw-nav">
@@ -1064,6 +1228,11 @@ body.abw-lb-open { overflow: hidden; }
       <span class="abw-theme-opt" data-mode="light">فاتح</span>
       <span class="abw-theme-opt" data-mode="dark">ليلي</span>
     </button>
+    <span class="abw-views" id="abw-views" hidden title="عدد زيارات الموقع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <b class="abw-views-num" id="abw-views-num">0</b>
+      <span class="abw-views-lbl" data-t="عداد الزيارات">زيارة</span>
+    </span>
   </div>
 </header>
 
@@ -1125,6 +1294,68 @@ body.abw-lb-open { overflow: hidden; }
     </div>
   </div>
 </section>
+
+<!-- ===== كلمات قسم البداية =====
+     عدّل اللي بعد النقطتين بس. اللي تسيبه فاضي بيتشال من الصفحة. -->
+<script type="text/plain" class="abw-tblock" id="abw-begin-text">
+شيب البداية: البداية
+عنوان البداية: منين بدأت
+سطر البداية: من موبايل، ومن غير ما حد يعلّمني.
+حكاية البداية: بدأت من الموبايل. برامج بسيطة زي CapCut و VN، وكنت بعمل فيديوهات ليا أنا بس، أجرّب وأمسح وأعيد. بعدها بقيت أعدّل حاجات لأصحابي، وبعدها مدرس من أيام المدرسة طلب مني فيديو دعائي لشغله، وكانت أول مرة حد يدفع لي. من ساعتها وأنا ماشي في نفس الطريق: إعلانات قصيرة، ريلز، وهوية بصرية.
+</script>
+
+<!-- ===== محطات البداية =====
+     كل محطة ليها بلوك صغير: السنة، العنوان، الوصف، الصورة.
+     الصورة: اسم ملف تحطه جنب index.html (زي begin-1.jpg).
+     سيب الصورة فاضية = المحطة تفضل كلام من غير صورة. -->
+<script type="text/plain" id="abw-begin-data">
+المحطة ١
+--------------------------------------------------
+السنة: أول خطوة
+العنوان: أول برنامج فتحته
+الوصف: CapCut على الموبايل، ومن غير ما حد يعلّمني.
+الصورة: begin-1.jpg
+--------------------------------------------------
+المحطة ٢
+--------------------------------------------------
+السنة: بعدها
+العنوان: أول فيديو عجب العميل
+الوصف: أول فيديو كامل عملته، وطلع عاجب اللي طلبه.
+الصورة: begin-2.jpg
+--------------------------------------------------
+المحطة ٣
+--------------------------------------------------
+السنة: أول رد
+العنوان: تعليق العميل على الفيديو
+الوصف: أول مرة حد يقول لي إن الشغل طلع زي ما كان متخيله.
+الصورة: begin-3.jpg
+--------------------------------------------------
+المحطة ٤
+--------------------------------------------------
+السنة: دلوقتي
+العنوان: بعد ما اتعلمت من أخطائي
+الوصف: بقيت أعمل إعلانات قصيرة وريلز وهوية بصرية.
+الصورة: begin-4.jpg
+</script>
+
+<section class="abw-band abw-begin" id="begin">
+  <div class="abw-inner">
+    <span class="abw-chip" data-t="شيب البداية">البداية</span>
+    <h2 class="abw-heading" data-t="عنوان البداية">منين بدأت</h2>
+    <p class="abw-lead" data-t="سطر البداية">من موبايل، ومن غير ما حد يعلّمني.</p>
+
+    <div class="abw-begin-hero">
+      <figure class="abw-begin-photo">
+        <span class="abw-card-empty">مكان الصورة</span>
+        <img src="begin-main.jpg" alt="من شغل المونتاج" loading="lazy" onerror="this.remove()">
+      </figure>
+      <p class="abw-begin-story" data-t="حكاية البداية"></p>
+    </div>
+
+    <div class="abw-begin-strip" id="abw-begin-strip"></div>
+  </div>
+</section>
+
 
 <!-- ===== كلمات قسم «مكان الشغل» ===== -->
 <script type="text/plain" class="abw-tblock" id="abw-work-text">
@@ -2328,7 +2559,7 @@ body.abw-lb-open { overflow: hidden; }
    دوس على أي صورة في كروت الشغل أو صورة الهيرو تفتح لوحدها كبيرة.
    القفل: دوس في أي حتة، أو ✕، أو Esc. */
 (function () {
-  var SEL = '.abw-card-media:not(.abw-vmedia) img, .abw-portrait img';
+  var SEL = '.abw-card-media:not(.abw-vmedia) img, .abw-portrait img, .abw-begin-photo img, .abw-stop-media img';
 
   var lb = document.createElement('div');
   lb.className = 'abw-lb';
@@ -2394,7 +2625,7 @@ body.abw-lb-open { overflow: hidden; }
 
   /* علامة صغيرة بتظهر لما تقف بالماوس على صورة فيها */
   function hint() {
-    var medias = document.querySelectorAll('.abw-card-media:not(.abw-vmedia)');
+    var medias = document.querySelectorAll('.abw-card-media:not(.abw-vmedia), .abw-begin-photo, .abw-stop-media');
     for (var i = 0; i < medias.length; i++) {
       var m = medias[i];
       var img = m.querySelector('img');
@@ -2408,6 +2639,134 @@ body.abw-lb-open { overflow: hidden; }
   }
   window.addEventListener('load', hint);
   setTimeout(hint, 1200);
+})();
+</script>
+
+<script>
+/* ===== عداد الزيارات =====
+   بيقرا الرقم من خدمة عدّ خارجية (الموقع ستاتيك، مفيش سيرفر بتاعه)
+   وبيزيد واحد مع كل فتح للصفحة. لو الخدمة وقعت الخانة بتختفي ومش بتكسر حاجة. */
+(function () {
+  var box = document.getElementById('abw-views');
+  var num = document.getElementById('abw-views-num');
+  if (!box || !num) return;
+
+  var URL_HIT = 'https://abacus.jasoncameron.dev/hit/abdulrahman-waleed-site-2026/visits';
+
+  function fmt(n) {
+    var s = String(n), out = '', c = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) out = ',' + out;
+    }
+    return out;
+  }
+
+  function show(n) {
+    num.textContent = fmt(n);
+    box.hidden = false;
+  }
+
+  if (!window.fetch) return;
+
+  fetch(URL_HIT, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && typeof d.value === 'number') show(d.value);
+    })
+    .catch(function () { /* الخدمة مش متاحة: الخانة تفضل مخفية */ });
+})();
+</script>
+
+<script>
+/* ===== محطات قسم البداية =====
+   بيقرا البلوك اللي فوق القسم ويبني الكروت: صورة + سنة + عنوان + سطر. */
+(function () {
+  var box = document.getElementById('abw-begin-data');
+  var grid = document.getElementById('abw-begin-strip');
+  if (!box || !grid) return;
+
+  var L = window.abwText || function (k, f) { return f; };
+  var raw = box.textContent || '';
+  var blocks = raw.split(/^[ \t]*-{3,}[ \t]*$/m);
+  var entries = [];
+
+  for (var i = 0; i < blocks.length; i++) {
+    var lines = blocks[i].split('\n');
+    var e = { year: '', title: '', desc: '', image: '' };
+    var found = false;
+    for (var j = 0; j < lines.length; j++) {
+      var m = lines[j].match(/^\s*(السنة|العنوان|الوصف|الصورة|الصوره)\s*:\s*(.*)$/);
+      if (!m) continue;
+      var k = m[1];
+      var v = m[2].replace(/\s+$/, '');
+      if (k === 'السنة') { e.year = v; found = true; }
+      else if (k === 'العنوان') { e.title = v; found = true; }
+      else if (k === 'الوصف') { e.desc = v; found = true; }
+      else { e.image = v; found = true; }
+    }
+    if (found && (e.year || e.title || e.desc || e.image)) entries.push(e);
+  }
+
+  if (!entries.length) { if (grid.parentNode) grid.parentNode.removeChild(grid); return; }
+
+  var frag = document.createDocumentFragment();
+
+  entries.forEach(function (e) {
+    var card = document.createElement('article');
+    card.className = 'abw-stop';
+
+    var media = document.createElement('div');
+    media.className = 'abw-stop-media';
+
+    if (e.image) {
+      var empty = document.createElement('span');
+      empty.className = 'abw-card-empty';
+      empty.textContent = L('مفيش صورة', 'مفيش صورة');
+      if (empty.textContent) media.appendChild(empty);
+
+      var img = document.createElement('img');
+      img.src = e.image;
+      img.alt = e.title || '';
+      img.loading = 'lazy';
+      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+      media.appendChild(img);
+    }
+    card.appendChild(media);
+
+    var body = document.createElement('div');
+    body.className = 'abw-stop-body';
+
+    if (e.year) {
+      var y = document.createElement('span');
+      y.className = 'abw-stop-year';
+      y.textContent = e.year;
+      body.appendChild(y);
+    }
+    if (e.title) {
+      var h = document.createElement('h3');
+      h.className = 'abw-stop-title';
+      h.textContent = e.title;
+      body.appendChild(h);
+    }
+    if (e.desc) {
+      var p = document.createElement('p');
+      p.className = 'abw-stop-desc';
+      p.textContent = e.desc;
+      body.appendChild(p);
+    }
+
+    card.appendChild(body);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'abw-stop-wrap';
+    wrap.appendChild(card);
+    frag.appendChild(wrap);
+  });
+
+  grid.textContent = '';
+  grid.appendChild(frag);
 })();
 </script>
 
