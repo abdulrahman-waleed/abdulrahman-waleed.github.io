@@ -3,17 +3,17 @@
   ==========================================================
   اقرأ ده الأول، وبعد كده عدّل براحتك.
 
-  ١. كل حاجة هتعدّلها موجودة في البلوك اللي تحت على طول،
-     بين سطر «بيانات الشغل» وسطر «آخر بيانات الشغل».
-  ٢. كل شغلانة ليها ٤ سطور: العنوان، الوصف، اللينك، الصورة.
-     عدّل اللي بعد النقطتين ( : ) وبس، وامسح اللي مش عايزه.
-  ٣. متلمسش أي سطر تاني في الملف. مش محتاج تعرف HTML.
-  ٤. عايز شغلانة زيادة؟ انسخ بلوك «شغلانة ١» كامل وحطه تحت آخر
-     واحد، وغيّر رقمه، وكمّل سطوره زي الباقي.
-  ٥. الكلمات الثابتة زي «شغلك هنا» و«شوف الشغل» ليها بلوك لوحدها فوق
-     اسمه «كلمات الواجهة» — سيب القيمة فاضية والكلمة تختفي.
-  ٦. الشريط اللي فوق وعنوان الصفحة الكبير ليهم بلوكين كمان فوق:
-     «كلمات الواجهة» و«عنوان الصفحة». نفس الطريقة: عدّل اللي بعد النقطتين.
+  ١. الصفحة متقسمة أقسام، وكل قسم فوقه مباشرة بلوك بيانات،
+     ومكتوب في تعليق اسمه (زي «كلمات قسم المونتاج»).
+  ٢. جوه البلوك كل سطر: المفتاح، نقطتين ( : )، وبعدهم القيمة.
+     عدّل القيمة بس، ومتغيّرش المفتاح اللي قبل النقطتين.
+  ٣. القيمة اللي تسيبها فاضية = الكلمة أو السطر بيتشال من الصفحة
+     خالص، ومش بيسيب مكان فاضي.
+  ٤. كروت الشغل، وكروت المونتاج، وأسئلة الكويز، ولينكات التواصل:
+     كل واحدة ليها بلوك بشكل مختلف شوية، ومكتوب فوقه إزاي تعدّله.
+  ٥. عايز تشيل كارت؟ امسح بلوكه كله. عايز تزوّد؟ انسخ بلوك كارت
+     وحطه تحت آخر واحد وغيّر الكلام اللي جواه.
+  ٦. متلمسش أي سطر تاني في الملف. مش محتاج تعرف HTML.
   ==========================================================
 -->
 <html lang="ar" dir="rtl">
@@ -23,181 +23,34 @@
 <meta name="theme-color" content="#f7ecda" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120e" media="(prefers-color-scheme: dark)">
 
-<!-- ===== كلمات الواجهة =====
-     الكلمات الثابتة: اللي في الكروت واللي في الشريط اللي فوق.
-     القيمة اللي تسيبها فاضية = الكلمة (أو الزرار بتاعها) مش بتظهر خالص،
-     مش بتفضل مكان فاضي. -->
-<script type="text/plain" id="abw-labels-data">
-مفيش صورة: مفيش صورة
-شغلك هنا: 
-شوف الشغل: شوف الشغل
-مكان الفيديو: مكان الفيديو
-الفيديو هنا: 
-شوف على يوتيوب: شوف على يوتيوب
-عنّي: عنّي
-مكان الشغل: Grafic Design
-المونتاج: Video Editing
-تواصل: تواصل
-</script>
+<!-- ===== إزاي تعدّل =====
+     كل قسم تحت ليه بلوك بيانات فوقه مباشرة، مكتوب في تعليق اسمه.
+     عدّل اللي بعد النقطتين ( : ) وبس، واللي تسيبه فاضي بيتشال من الصفحة.
+     المفتاح اللي قبل النقطتين متغيّرش فيه. -->
 <script>
-/* قارئ كلمات الواجهة: بيرجع القيمة من البلوك، ولو الكلمة متشالة بيرجع فاضي. */
-window.abwLabel = (function () {
-  var box = document.getElementById('abw-labels-data');
-  var map = {};
-  if (box) {
-    box.textContent.split('\n').forEach(function (line) {
-      var m = line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
-      if (!m) return;
-      map[m[1].trim()] = m[2].trim();
-    });
+/* قارئ واحد بيلمّ كل بلوكات النصوص (script class="abw-tblock") في خريطة واحدة. */
+(function () {
+  var map = null;
+  function build() {
+    map = {};
+    var blocks = document.querySelectorAll('script.abw-tblock');
+    for (var i = 0; i < blocks.length; i++) {
+      var lines = (blocks[i].textContent || '').split('\n');
+      for (var j = 0; j < lines.length; j++) {
+        var m = lines[j].match(/^\s*([^:]+?)\s*:\s*(.*)$/);
+        if (!m) continue;
+        map[m[1].trim()] = m[2].trim();
+      }
+    }
   }
-  return function (key, fallback) {
+  window.abwText = function (key, fallback) {
+    if (!map) build();
     return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
   };
+  window.abwLabel = window.abwText;
+  window.abwHero = window.abwText;
 })();
 </script>
-
-<!-- ===== عنوان الصفحة =====
-     الكلام الكبير في أول الصفحة، وتحته اسم صاحبه.
-     «السطر الأول» عادي، و«السطر الملوّن» هو اللي بيتحط وراه الماركر الأصفر.
-     «الشاعر» هو الاسم الصغير اللي تحت. أي سطر تسيبه فاضي مش بيظهر خالص. -->
-<script type="text/plain" id="abw-hero-data">
-السطر الأول: إذا غامرتَ في شرفٍ مرومِ
-السطر الملوّن: فلا تقنع بما دون النجومِ
-الشاعر: المتنبي
-</script>
-<script>
-/* قارئ عنوان الصفحة: نفس فكرة كلمات الواجهة. */
-window.abwHero = (function () {
-  var box = document.getElementById('abw-hero-data');
-  var map = {};
-  if (box) {
-    box.textContent.split('\n').forEach(function (line) {
-      var m = line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
-      if (!m) return;
-      map[m[1].trim()] = m[2].trim();
-    });
-  }
-  return function (key, fallback) {
-    return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
-  };
-})();
-</script>
-
-<!-- ===== بيانات الشغل: من هنا تعدّل ===== -->
-<script type="text/plain" id="abw-work-data">
-شغلانة ١
---------------------------------------------------
-العنوان: تصميم غلاف
-الوصف: غلاف مذكرة
-اللينك:
-الصورة: work-1.jpg
---------------------------------------------------
-شغلانة ٢
---------------------------------------------------
-العنوان: متفكرش كتير
-الوصف: خد خطوة واتواصل معانا
-اللينك:
-الصورة: work-2.jpg
---------------------------------------------------
-شغلانة ٣
---------------------------------------------------
-العنوان: تصميم شهادة
-الوصف: شهادة تقدير
-اللينك:
-الصورة: work-3.jpg
-</script>
-
-<!-- ===== بيانات قسم المونتاج =====
-     كل كارت = 4 سطور. عشان تضيف فيديو: حط لينك يوتيوب (Unlisted) في سطر «اللينك»،
-     وحط اسم صورة الغلاف في سطر «الصورة» (مثال: montage-1.jpg).
-     سطر اللينك فاضي = الكارت بيفضل مكان فاضي. مفيش داعي تعدّل أي حاجة تانية. -->
-<script type="text/plain" id="abw-montage-data">
-مونتاج ١
---------------------------------------------------
-العنوان: مونتاج ريلز
-الوصف: فيديو قصير جاهز للنشر
-اللينك:
-الصورة:
---------------------------------------------------
-مونتاج ٢
---------------------------------------------------
-العنوان: إعلان قصير
-الوصف: إعلان لمنتج أو خدمة
-اللينك:
-الصورة:
---------------------------------------------------
-مونتاج ٣
---------------------------------------------------
-العنوان: فيديو يوتيوب
-الوصف: مونتاج طويل بتقطيع وترتيب
-اللينك:
-الصورة:
-</script>
-<!-- ===== بيانات الكويز =====
-     أول سؤال هو البوابة: أول إجابة («أيوه») بتكمّل الأسئلة، وتاني إجابة
-     («مش دلوقتي») بتطلع رسالة شكر وبس. متغيّرش ترتيب الإجابتين دول.
-     كل سؤال بلوك لوحده: سطر «السؤال:» وبعده سطر «إجابة:» لكل اختيار.
-     عايز تغيّر سؤال؟ عدّل السطر بتاعه. عايز تشيل سؤال؟ امسح البلوك كله. -->
-<script type="text/plain" id="abw-quiz-data">
-سؤال ١ — البوابة
---------------------------------------------------
-السؤال: هتبدأ معانا دلوقتي؟
-إجابة: أيوه
-إجابة: مش دلوقتي
---------------------------------------------------
-سؤال ٢
---------------------------------------------------
-السؤال: إيه أقرب حاجة للي في دماغك؟
-إجابة: فيديو أو ريلز
-إجابة: تصميم — غلاف أو شهادة أو بوست
-إجابة: لسه مش محدّد
---------------------------------------------------
-سؤال ٣
---------------------------------------------------
-السؤال: الشغل ده لمين؟
-إجابة: لمشروعي أو لشغلي
-إجابة: لحد صاحبي أو شركة بشتغل معاها
-إجابة: لسه بفكّر
---------------------------------------------------
-سؤال ٤
---------------------------------------------------
-السؤال: محتاجه إمتى؟
-إجابة: في أقرب وقت، الأسبوع ده
-إجابة: عندي وقت، بس مش بعيد
-إجابة: مفيش ميعاد، بستكشف
---------------------------------------------------
-سؤال ٥
---------------------------------------------------
-السؤال: الصور أو الفيديوهات الخام جاهزة؟
-إجابة: أيوه جاهزة
-إجابة: شوية، ونكمّل الباقي
-إجابة: لسه مفيش حاجة
---------------------------------------------------
-سؤال ٦
---------------------------------------------------
-السؤال: لو اتفقنا، مين اللي هيوافق على الشغل؟
-إجابة: أنا
-إجابة: أنا وصاحب القرار
-إجابة: لسه مش عارف
-</script>
-
-<!-- ===== رسالة الشكر =====
-     السطر الأول = العنوان، والسطر اللي بعده = الكلام. -->
-<script type="text/plain" id="abw-quiz-thanks">
-شكراً إنك موجود هنا
-لما تحب نبدأ أنا موجود — ارجع للصفحة في أي وقت، ومتنساش تعملنا فولو بالحب على الفيس والانستا.
-</script>
-<!-- ===== لينكات السوشيال =====
-     كل سطر: اسم الشبكة، نقطتين، واللينك. سطر من غير لينك = الشبكة مش بتظهر.
-     مثال: فيسبوك: https://facebook.com/yourname -->
-<script type="text/plain" id="abw-social-data">
-إيميل: abdowaleedmo2007@gmail.com
-فيسبوك: https://www.facebook.com/abdo.waleedmohamed
-انستجرام: https://www.instagram.com/abdulrahman_waleed_official
-واتساب:
-</script>
-<!-- ===== آخر بيانات الشغل: متعدّلش تحت السطر ده ===== -->
 
 <title>عبدالرحمن وليد — فيديو وتصميم</title>
 <meta name="description" content="فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.">
@@ -760,7 +613,38 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 .abw-prose p:last-child { margin-bottom: 0; }
 
 /* work cards */
-.abw-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 30px; }
+.abw-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 30px;
+    perspective: 1100px;
+}
+
+/* ==========================================================
+   حركة الكروت: كل كارت بيعوم لوحده ببطء مع لفة خفيفة تدّي إحساس 3D.
+   بتشتغل على الموبايل والتابلت واللابتوب بنفس الشكل.
+   عايز تخفّفها؟ صغّر 8px و 1.2deg اللي تحت.
+   ========================================================== */
+.abw-card {
+    will-change: transform;
+    animation: abw-card-float 7s ease-in-out infinite;
+}
+
+@keyframes abw-card-float {
+    0%   { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+    50%  { transform: translateY(-8px) rotateX(1.2deg) rotateY(-1.2deg); }
+    100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+}
+
+.abw-grid > .abw-card:nth-child(2n) { animation-delay: -1.8s; animation-duration: 8s; }
+.abw-grid > .abw-card:nth-child(3n) { animation-delay: -3.6s; animation-duration: 6.4s; }
+.abw-grid > .abw-card:nth-child(4n) { animation-delay: -5.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .abw-card { animation: none; }
+}
+
 .abw-card {
     display: flex;
     flex-direction: column;
@@ -1073,6 +957,14 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 <body>
 <div class="abw-page">
 
+<!-- ===== كلمات الشريط اللي فوق ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-nav-text">
+عنّي: عنّي
+مكان الشغل: مكان الشغل
+المونتاج: المونتاج
+تواصل: تواصل
+</script>
+
 <header class="abw-nav">
   <div class="abw-nav-inner">
     <nav class="abw-nav-links" aria-label="أقسام الصفحة">
@@ -1088,12 +980,24 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </header>
 
+<!-- ===== كلمات أول الصفحة (الهيرو) ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-hero-text">
+شغل شخصي: شغل شخصي
+اسمك: عبدالرحمن وليد
+السطر الأول: إذا غامرتَ في شرفٍ مرومِ
+السطر الملوّن: فلا تقنع بما دون النجومِ
+الشاعر: المتنبي
+سطر الهيرو: فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.
+زرار الهيرو: لو عايز تشوف شغلي من هنا
+عنوان التبويب: عبدالرحمن وليد — فيديو وتصميم
+</script>
+
 <section class="abw-band abw-hero">
   <div class="abw-inner">
     <div class="abw-hero-top">
       <p class="abw-eyebrow">
-        <span class="abw-chip">شغل شخصي</span>
-        <span>عبدالرحمن وليد</span>
+        <span class="abw-chip" data-t="شغل شخصي">شغل شخصي</span>
+        <span data-t="اسمك">عبدالرحمن وليد</span>
       </p>
     </div>
     <div class="abw-hero-grid">
@@ -1105,9 +1009,9 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
         </h1>
         <p class="abw-attrib" id="abw-attrib">المتنبي</p>
       </div>
-        <p class="abw-hero-line">فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.</p>
+        <p class="abw-hero-line" data-t="سطر الهيرو">فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.</p>
         <!-- زرار تحت الاسم: النص اللي جوه الوسم ده هو اللي بيتغيّر -->
-        <a class="abw-hero-cta" href="#work">لو عايز تشوف شغلي من هنا</a>
+        <a class="abw-hero-cta" href="#work" data-t="زرار الهيرو">لو عايز تشوف شغلي من هنا</a>
       </div>
       <figure class="abw-portrait">
         <img src="portrait.jpg" width="1000" height="1250" alt="صورة عبدالرحمن وليد">
@@ -1116,22 +1020,70 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
+<!-- ===== كلمات قسم «عنّي» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-about-text">
+شيب عني: عنّي
+كلام عني ١: أنا عبدالرحمن، بشتغل في الفيديو والتصميم.
+كلام عني ٢: المونتاج والإعلانات القصيرة والهوية البصرية هي اللي بحب أشتغل فيها، وبحاول كل شغل يطلع نضيف وواضح من غير زحمة.
+كلام عني ٣: الصفحة دي فيها شغلي، وكل ما يخلص مشروع هتلاقيه هنا.
+</script>
+
 <section class="abw-band abw-about" id="about">
   <div class="abw-inner">
-    <span class="abw-chip">عنّي</span>
+    <span class="abw-chip" data-t="شيب عني">عنّي</span>
     <div class="abw-prose">
-      <p>أنا عبدالرحمن، بشتغل في الفيديو والتصميم.</p>
-      <p>المونتاج والإعلانات القصيرة والهوية البصرية هي اللي بحب أشتغل فيها، وبحاول كل شغل يطلع نضيف وواضح من غير زحمة.</p>
-      <p>الصفحة دي فيها شغلي، وكل ما يخلص مشروع هتلاقيه هنا.</p>
+      <p data-t="كلام عني ١">أنا عبدالرحمن، بشتغل في الفيديو والتصميم.</p>
+      <p data-t="كلام عني ٢">المونتاج والإعلانات القصيرة والهوية البصرية هي اللي بحب أشتغل فيها، وبحاول كل شغل يطلع نضيف وواضح من غير زحمة.</p>
+      <p data-t="كلام عني ٣">الصفحة دي فيها شغلي، وكل ما يخلص مشروع هتلاقيه هنا.</p>
     </div>
   </div>
 </section>
 
+<!-- ===== كلمات قسم «مكان الشغل» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-work-text">
+شيب شغلي: شغلي
+عنوان مكان الشغل: مكان الشغل
+سطر مكان الشغل: تلات مساحات، واحدة لكل نوع شغل.
+مفيش صورة: مفيش صورة
+شغلك هنا: شغلك هنا
+شوف الشغل: شوف الشغل
+عنوان التقييم: قيّم الشغل
+سطر التقييم: خمس نجوم، وكلمة تقولي محتاج تحسين إيه.
+سؤال التقييم: محتاج تحسين إيه؟
+اسم التقييم: اسمك أو إيميلك (اختياري)
+زرار التقييم: ابعت التقييم
+ملاحظة مكان الشغل: المساحات دي بتتحدّث من أول الملف: العنوان والوصف واللينك والصورة.
+</script>
+
+<!-- ===== كروت «مكان الشغل» ===== -->
+<script type="text/plain" id="abw-work-data">
+شغلانة ١
+--------------------------------------------------
+العنوان: تصميم غلاف
+الوصف: غلاف مذكرة
+اللينك:
+الصورة: work-1.jpg
+--------------------------------------------------
+شغلانة ٢
+--------------------------------------------------
+العنوان: متفكرش كتير
+الوصف: خد خطوة واتواصل معانا
+اللينك:
+الصورة: work-2.jpg
+--------------------------------------------------
+شغلانة ٣
+--------------------------------------------------
+العنوان: تصميم شهادة
+الوصف: شهادة تقدير
+اللينك:
+الصورة: work-3.jpg
+</script>
+
 <section class="abw-band abw-work" id="work">
   <div class="abw-inner">
-    <span class="abw-chip">شغلي</span>
-    <h2 class="abw-heading">مكان الشغل</h2>
-    <p class="abw-lead">تلات مساحات، واحدة لكل نوع شغل.</p>
+    <span class="abw-chip" data-t="شيب شغلي">شغلي</span>
+    <h2 class="abw-heading" data-t="عنوان مكان الشغل">مكان الشغل</h2>
+    <p class="abw-lead" data-t="سطر مكان الشغل">تلات مساحات، واحدة لكل نوع شغل.</p>
 
     <div class="abw-grid" id="abw-grid">
       <article class="abw-card">
@@ -1167,8 +1119,8 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
     </div>
 
     <div class="abw-rate" id="abw-rate">
-      <h3 class="abw-rate-title">قيّم الشغل</h3>
-      <p class="abw-rate-lead">خمس نجوم، وكلمة تقولي محتاج تحسين إيه.</p>
+      <h3 class="abw-rate-title" data-t="عنوان التقييم">قيّم الشغل</h3>
+      <p class="abw-rate-lead" data-t="سطر التقييم">خمس نجوم، وكلمة تقولي محتاج تحسين إيه.</p>
 
       <div class="abw-stars" id="abw-stars" role="group" aria-label="تقييم من خمس نجوم">
         <button class="abw-star" type="button" data-v="1" aria-label="نجمة ١" aria-pressed="false">★</button>
@@ -1179,16 +1131,16 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
       </div>
 
       <label class="abw-rate-field">
-        <span>محتاج تحسين إيه؟</span>
+        <span data-t="سؤال التقييم">محتاج تحسين إيه؟</span>
         <textarea id="abw-rate-text" rows="3" placeholder="اكتب اللي في دماغك…"></textarea>
       </label>
 
       <label class="abw-rate-field">
-        <span>اسمك أو إيميلك (اختياري)</span>
+        <span data-t="اسم التقييم">اسمك أو إيميلك (اختياري)</span>
         <input id="abw-rate-name" type="text" placeholder="اختياري">
       </label>
 
-      <button class="abw-rate-send" type="button" id="abw-rate-send">ابعت التقييم</button>
+      <button class="abw-rate-send" type="button" id="abw-rate-send" data-t="زرار التقييم">ابعت التقييم</button>
       <p class="abw-rate-warn" id="abw-rate-warn" hidden>اختار عدد النجوم الأول.</p>
 
       <div class="abw-rate-fallback" id="abw-rate-fallback" hidden>
@@ -1199,15 +1151,72 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
       </div>
     </div>
 
-    <p class="abw-note">المساحات دي بتتحدّث من أول الملف: العنوان والوصف واللينك والصورة.</p>
+    <p class="abw-note" data-t="ملاحظة مكان الشغل">المساحات دي بتتحدّث من أول الملف: العنوان والوصف واللينك والصورة.</p>
   </div>
 </section>
 
+<!-- ===== كلمات قسم الكويز ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-quiz-text">
+شيب الكويز: كويز سريع
+عنوان الكويز: نبدأ؟
+سطر الكويز: لو ناوي نبدأ، جاوب خمس أسئلة قصيرة وأنا أجهّز البريف معاك.
+</script>
+
+<!-- ===== أسئلة الكويز ===== -->
+<script type="text/plain" id="abw-quiz-data">
+سؤال ١ — البوابة
+--------------------------------------------------
+السؤال: هتبدأ معانا دلوقتي؟
+إجابة: أيوه
+إجابة: مش دلوقتي
+--------------------------------------------------
+سؤال ٢
+--------------------------------------------------
+السؤال: إيه أقرب حاجة للي في دماغك؟
+إجابة: فيديو أو ريلز
+إجابة: تصميم — غلاف أو شهادة أو بوست
+إجابة: لسه مش محدّد
+--------------------------------------------------
+سؤال ٣
+--------------------------------------------------
+السؤال: الشغل ده لمين؟
+إجابة: لمشروعي أو لشغلي
+إجابة: لحد صاحبي أو شركة بشتغل معاها
+إجابة: لسه بفكّر
+--------------------------------------------------
+سؤال ٤
+--------------------------------------------------
+السؤال: محتاجه إمتى؟
+إجابة: في أقرب وقت، الأسبوع ده
+إجابة: عندي وقت، بس مش بعيد
+إجابة: مفيش ميعاد، بستكشف
+--------------------------------------------------
+سؤال ٥
+--------------------------------------------------
+السؤال: الصور أو الفيديوهات الخام جاهزة؟
+إجابة: أيوه جاهزة
+إجابة: شوية، ونكمّل الباقي
+إجابة: لسه مفيش حاجة
+--------------------------------------------------
+سؤال ٦
+--------------------------------------------------
+السؤال: لو اتفقنا، مين اللي هيوافق على الشغل؟
+إجابة: أنا
+إجابة: أنا وصاحب القرار
+إجابة: لسه مش عارف
+</script>
+
+<!-- ===== رسالة الشكر ===== -->
+<script type="text/plain" id="abw-quiz-thanks">
+شكراً إنك موجود هنا
+لما تحب نبدأ أنا موجود — ارجع للصفحة في أي وقت، أو ابعتلي على الإيميل اللي تحت.
+</script>
+
 <section class="abw-band abw-quiz" id="quiz">
   <div class="abw-inner">
-    <span class="abw-chip">كويز سريع</span>
-    <h2 class="abw-heading">نبدأ؟</h2>
-    <p class="abw-lead">لو ناوي نبدأ، جاوب خمس أسئلة قصيرة وأنا أجهّز البريف معاك.</p>
+    <span class="abw-chip" data-t="شيب الكويز">كويز سريع</span>
+    <h2 class="abw-heading" data-t="عنوان الكويز">نبدأ؟</h2>
+    <p class="abw-lead" data-t="سطر الكويز">لو ناوي نبدأ، جاوب خمس أسئلة قصيرة وأنا أجهّز البريف معاك.</p>
 
     <div class="abw-quiz-card" id="abw-quiz">
       <div class="abw-quiz-bar"><span class="abw-quiz-fill" id="abw-quiz-fill"></span></div>
@@ -1230,11 +1239,45 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
+<!-- ===== كلمات قسم «المونتاج» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-montage-text">
+شيب المونتاج: فيديو
+عنوان المونتاج: المونتاج
+سطر المونتاج: تقطيع وترتيب، صوت وموسيقى، وتصدير جاهز للنشر.
+مكان الفيديو: مكان الفيديو
+الفيديو هنا: الفيديو هنا
+شوف على يوتيوب: شوف على يوتيوب
+</script>
+
+<!-- ===== كروت «المونتاج» ===== -->
+<script type="text/plain" id="abw-montage-data">
+مونتاج ١
+--------------------------------------------------
+العنوان: مونتاج ريلز
+الوصف: فيديو قصير جاهز للنشر
+اللينك:
+الصورة:
+--------------------------------------------------
+مونتاج ٢
+--------------------------------------------------
+العنوان: إعلان قصير
+الوصف: إعلان لمنتج أو خدمة
+اللينك:
+الصورة:
+--------------------------------------------------
+مونتاج ٣
+--------------------------------------------------
+العنوان: فيديو يوتيوب
+الوصف: مونتاج طويل بتقطيع وترتيب
+اللينك:
+الصورة:
+</script>
+
 <section class="abw-band abw-montage" id="montage">
   <div class="abw-inner">
-    <span class="abw-chip">فيديو</span>
-    <h2 class="abw-heading">المونتاج</h2>
-    <p class="abw-lead">تقطيع وترتيب، صوت وموسيقى، وتصدير جاهز للنشر.</p>
+    <span class="abw-chip" data-t="شيب المونتاج">فيديو</span>
+    <h2 class="abw-heading" data-t="عنوان المونتاج">المونتاج</h2>
+    <p class="abw-lead" data-t="سطر المونتاج">تقطيع وترتيب، صوت وموسيقى، وتصدير جاهز للنشر.</p>
 
     <div class="abw-grid" id="abw-montage-grid">
       <article class="abw-card abw-vcard">
@@ -1271,11 +1314,20 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
+<!-- ===== كلمات قسم «الأدوات» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-tools-text">
+شيب الأدوات: بشتغل بإيه
+عنوان الأدوات: الأدوات
+أدواتي: CapCut, VN, InShot, PixelLab, PicsArt
+عنوان الخطوة الجاية: الخطوة الجاية
+الخطوة الجاية: Premiere, Photoshop, Illustrator
+</script>
+
 <section class="abw-band abw-tools">
   <div class="abw-inner">
-    <span class="abw-chip">بشتغل بإيه</span>
-    <h2 class="abw-heading">الأدوات</h2>
-    <ul class="abw-chips">
+    <span class="abw-chip" data-t="شيب الأدوات">بشتغل بإيه</span>
+    <h2 class="abw-heading" data-t="عنوان الأدوات">الأدوات</h2>
+    <ul class="abw-chips" data-t-list="أدواتي">
       <li class="abw-tool" dir="ltr"><bdi>CapCut</bdi></li>
       <li class="abw-tool" dir="ltr"><bdi>VN</bdi></li>
       <li class="abw-tool" dir="ltr"><bdi>InShot</bdi></li>
@@ -1283,8 +1335,8 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
       <li class="abw-tool" dir="ltr"><bdi>PicsArt</bdi></li>
     </ul>
     <div class="abw-next">
-      <span class="abw-next-label">الخطوة الجاية</span>
-      <ul class="abw-chips is-next">
+      <span class="abw-next-label" data-t="عنوان الخطوة الجاية">الخطوة الجاية</span>
+      <ul class="abw-chips is-next" data-t-list="الخطوة الجاية">
         <li class="abw-tool is-next" dir="ltr"><bdi>Premiere</bdi></li>
         <li class="abw-tool is-next" dir="ltr"><bdi>Photoshop</bdi></li>
         <li class="abw-tool is-next" dir="ltr"><bdi>Illustrator</bdi></li>
@@ -1293,11 +1345,26 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
+<!-- ===== كلمات قسم «تواصل» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-contact-text">
+شيب تواصل: تواصل
+عنوان التواصل: عندك شغل؟
+سطر التواصل: أسهل طريقة توصلني: إيميل.
+</script>
+
+<!-- ===== لينكات التواصل ===== -->
+<script type="text/plain" id="abw-social-data">
+إيميل: abdowaleedmo2007@gmail.com
+فيسبوك: https://www.facebook.com/abdo.waleedmohamed
+انستجرام: https://www.instagram.com/abdulrahman_waleed_official
+واتساب:
+</script>
+
 <section class="abw-band abw-contact" id="contact">
   <div class="abw-inner">
-    <span class="abw-chip">تواصل</span>
-    <h2 class="abw-heading">عندك شغل؟</h2>
-    <p class="abw-lead">أسهل طريقة توصلني: إيميل.</p>
+    <span class="abw-chip" data-t="شيب تواصل">تواصل</span>
+    <h2 class="abw-heading" data-t="عنوان التواصل">عندك شغل؟</h2>
+    <p class="abw-lead" data-t="سطر التواصل">أسهل طريقة توصلني: إيميل.</p>
     <div class="abw-social" id="abw-social" hidden></div>
     <p class="abw-mail-fallback" id="abw-mail-fallback" hidden></p>
 
@@ -1307,14 +1374,60 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
+<!-- ===== كلمات الفوتر ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-foot-text">
+الفوتر: عبدالرحمن وليد — فيديو وتصميم
+</script>
+
 <footer class="abw-band abw-foot">
   <div class="abw-inner">
-    <p class="abw-foot-line">عبدالرحمن وليد — فيديو وتصميم</p>
+    <p class="abw-foot-line" data-t="الفوتر">عبدالرحمن وليد — فيديو وتصميم</p>
   </div>
 </footer>
 
 </div>
 
+<script>
+/* بيحط نصوص الأقسام من البلوك اللي فوق مكانها.
+   أي قيمة سيبتهاش فاضية = العنصر بيتشال خالص، مش بيفضل مكان فاضي. */
+(function () {
+  var T = window.abwText || function (k, f) { return f; };
+
+  var els = document.querySelectorAll('[data-t]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var val = T(el.getAttribute('data-t'), el.textContent).trim();
+    if (!val) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    } else {
+      el.textContent = val;
+    }
+  }
+
+  var titleVal = T('عنوان التبويب', '');
+  if (titleVal) document.title = titleVal;
+
+  var lists = document.querySelectorAll('[data-t-list]');
+  for (var j = 0; j < lists.length; j++) {
+    var ul = lists[j];
+    var raw = T(ul.getAttribute('data-t-list'), '').trim();
+    var items = raw ? raw.split(/[،,]/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+    var proto = ul.querySelector('li');
+    var cls = proto ? proto.className : 'abw-tool';
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    for (var k = 0; k < items.length; k++) {
+      var li = document.createElement('li');
+      li.className = cls;
+      li.setAttribute('dir', 'ltr');
+      var b = document.createElement('bdi');
+      b.textContent = items[k];
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    if (!items.length && ul.parentNode) ul.parentNode.removeChild(ul);
+  }
+})();
+</script>
 <script>
 (function () {
   var box = document.getElementById('abw-work-data');
@@ -2120,6 +2233,6 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   }, { passive: true });
 })();
 </script>
-</body>
+
 </body>
 </html>
