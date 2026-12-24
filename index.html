@@ -10,6 +10,10 @@
   ٣. متلمسش أي سطر تاني في الملف. مش محتاج تعرف HTML.
   ٤. عايز شغلانة زيادة؟ انسخ بلوك «شغلانة ١» كامل وحطه تحت آخر
      واحد، وغيّر رقمه، وكمّل سطوره زي الباقي.
+  ٥. الكلمات الثابتة زي «شغلك هنا» و«شوف الشغل» ليها بلوك لوحدها فوق
+     اسمه «كلمات الواجهة» — سيب القيمة فاضية والكلمة تختفي.
+  ٦. الشريط اللي فوق وعنوان الصفحة الكبير ليهم بلوكين كمان فوق:
+     «كلمات الواجهة» و«عنوان الصفحة». نفس الطريقة: عدّل اللي بعد النقطتين.
   ==========================================================
 -->
 <html lang="ar" dir="rtl">
@@ -18,6 +22,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7ecda" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120e" media="(prefers-color-scheme: dark)">
+
+<!-- ===== كلمات الواجهة =====
+     الكلمات الثابتة: اللي في الكروت واللي في الشريط اللي فوق.
+     القيمة اللي تسيبها فاضية = الكلمة (أو الزرار بتاعها) مش بتظهر خالص،
+     مش بتفضل مكان فاضي. -->
+<script type="text/plain" id="abw-labels-data">
+مفيش صورة: مفيش صورة
+شغلك هنا: شغلك هنا
+شوف الشغل: شوف الشغل
+مكان الفيديو: مكان الفيديو
+الفيديو هنا: الفيديو هنا
+شوف على يوتيوب: شوف على يوتيوب
+عنّي: عنّي
+مكان الشغل: مكان الشغل
+المونتاج: المونتاج
+تواصل: تواصل
+</script>
+<script>
+/* قارئ كلمات الواجهة: بيرجع القيمة من البلوك، ولو الكلمة متشالة بيرجع فاضي. */
+window.abwLabel = (function () {
+  var box = document.getElementById('abw-labels-data');
+  var map = {};
+  if (box) {
+    box.textContent.split('\n').forEach(function (line) {
+      var m = line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
+      if (!m) return;
+      map[m[1].trim()] = m[2].trim();
+    });
+  }
+  return function (key, fallback) {
+    return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
+  };
+})();
+</script>
+
+<!-- ===== عنوان الصفحة =====
+     الكلام الكبير في أول الصفحة، وتحته اسم صاحبه.
+     «السطر الأول» عادي، و«السطر الملوّن» هو اللي بيتحط وراه الماركر الأصفر.
+     «الشاعر» هو الاسم الصغير اللي تحت. أي سطر تسيبه فاضي مش بيظهر خالص. -->
+<script type="text/plain" id="abw-hero-data">
+السطر الأول: إذا غامرتَ في شرفٍ مرومِ
+السطر الملوّن: فلا تقنع بما دون النجومِ
+الشاعر: المتنبي
+</script>
+<script>
+/* قارئ عنوان الصفحة: نفس فكرة كلمات الواجهة. */
+window.abwHero = (function () {
+  var box = document.getElementById('abw-hero-data');
+  var map = {};
+  if (box) {
+    box.textContent.split('\n').forEach(function (line) {
+      var m = line.match(/^\s*([^:]+?)\s*:\s*(.*)$/);
+      if (!m) return;
+      map[m[1].trim()] = m[2].trim();
+    });
+  }
+  return function (key, fallback) {
+    return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : fallback;
+  };
+})();
+</script>
 
 <!-- ===== بيانات الشغل: من هنا تعدّل ===== -->
 <script type="text/plain" id="abw-work-data">
@@ -167,6 +232,14 @@
     --abw-ink-3: #8a8069;         /* النص الخفيف */
     --abw-shadow: #17150f;        /* لون الظل الصلب تحت الكروت */
 
+    /* الأصفر: الماركر ورا الكلام وخلفية إطار الصورة */
+    --abw-yellow: #e6c15a;
+    /* خط رفيع تحت الشريط اللي فوق */
+    --abw-nav-line: rgba(23, 21, 15, 0.14);
+    /* لون الشريط الكبير اللي فوق، ولون المستطيل الداخلي اللي شايل الأسماء */
+    --abw-nav-bg: #efe1c6;
+    --abw-nav-pill: #fdfaf3;
+
     /* الشريط الغامق */
     --abw-dark: #1c1a16;          /* خلفية قسم «الأدوات» */
     --abw-dark-line: #f3e6cf;     /* النص جوه الشريط الغامق */
@@ -222,6 +295,13 @@
         --abw-ink-3: #918873;
         --abw-shadow: #d9d0bc;
 
+        --abw-yellow: #d9b455;
+        --abw-nav-line: rgba(242, 236, 221, 0.16);
+    --abw-nav-bg: #1d1913;
+    --abw-nav-pill: #2a241b;
+        --abw-nav-bg: #1d1913;
+        --abw-nav-pill: #2a241b;
+
         --abw-dark: #0b0a07;
         --abw-dark-line: #f3e6cf;
 
@@ -248,6 +328,11 @@
     --abw-ink-2: #c0b49c;
     --abw-ink-3: #918873;
     --abw-shadow: #d9d0bc;
+
+    --abw-yellow: #d9b455;
+    --abw-nav-line: rgba(242, 236, 221, 0.16);
+    --abw-nav-bg: #1d1913;
+    --abw-nav-pill: #2a241b;
 
     --abw-dark: #0b0a07;
     --abw-dark-line: #f3e6cf;
@@ -283,7 +368,8 @@ body {
 .abw-inner { max-width: 44rem; margin-inline: auto; padding-inline: 22px; }
 
 /* bands */
-.abw-hero { background: var(--abw-tint-1); padding-block: 68px 58px; }
+.abw-hero { background: var(--abw-tint-1); padding-block: 40px 52px; }
+.abw-portrait { max-width: 220px; }
 .abw-about { background: var(--abw-paper); }
 .abw-work { background: var(--abw-tint-2); }
 .abw-tools { background: var(--abw-dark); color: var(--abw-dark-line); }
@@ -375,9 +461,121 @@ body {
     --abw-dot-opacity: 0.10;
 }
 
+/* ==========================================================
+   الشريط اللي فوق: أسماء الأقسام + زرار فاتح / ليلي.
+   بيفضل ثابت في أعلى الصفحة وانت بتنزل. عايزه يمشي مع الصفحة؟
+   غيّر position من sticky لـ static.
+   ========================================================== */
+.abw-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--abw-nav-bg);
+    border-bottom: 1px solid var(--abw-nav-line);
+    box-shadow: 0 6px 18px rgba(23, 21, 15, 0.05);
+}
+.abw-nav-inner {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 22px;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.abw-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* المستطيل الداخلي اللي شايل الأسماء جوه الشريط الكبير */
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--abw-nav-pill);
+    border: 1px solid var(--abw-nav-line);
+    box-shadow: 0 2px 6px rgba(23, 21, 15, 0.06);
+}
+.abw-nav-links::-webkit-scrollbar { display: none; }
+.abw-nav-link {
+    flex: 0 0 auto;
+    padding: 6px 12px 7px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--abw-ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+.abw-nav-link:hover,
+.abw-nav-link.is-current {
+    color: var(--abw-ink);
+    border-color: var(--abw-ink);
+}
+.abw-nav .abw-theme { flex: 0 0 auto; }
+
+/* ==========================================================
+   لمّة الأدوات الصغيرة اللي بتطلع مع الماوس لما تقف على اسم
+   من أسماء الأقسام. كل اسم وليه أدواته من data-tools فوق.
+   ========================================================== */
+.abw-tools-float {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--abw-nav-pill);
+    border: 1px solid var(--abw-nav-line);
+    box-shadow: 0 10px 24px rgba(23, 21, 15, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+    will-change: transform;
+}
+.abw-tools-float::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    background: var(--abw-nav-pill);
+    border-left: 1px solid var(--abw-nav-line);
+    border-top: 1px solid var(--abw-nav-line);
+    transform: rotate(45deg);
+}
+.abw-tools-float.is-on { opacity: 1; }
+.abw-toolchip {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+    color: var(--abw-ink);
+    opacity: 0;
+    transform: translateY(4px) scale(0.6);
+    transition: transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1.4), opacity 150ms ease;
+    transition-delay: calc(var(--i, 0) * 45ms);
+}
+.abw-tools-float.is-on .abw-toolchip { opacity: 1; transform: none; }
+.abw-toolchip svg { width: 100%; height: 100%; display: block; }
+@media (hover: none) { .abw-tools-float { display: none; } }
+
+/* الأقسام بتقف تحت الشريط لما تدوس على لينك */
+section[id] { scroll-margin-top: 72px; }
+
 /* chips */
 /* زرار فاتح / ليلي */
-.abw-hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .abw-theme {
     display: var(--abw-theme-btn-display);
@@ -422,12 +620,53 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 
 /* hero */
-.abw-name {
-    font-size: 36px;
+.abw-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--abw-ink-2);
+}
+.abw-hero-top { margin-block-end: 26px; }
+.abw-hero-verse { width: -moz-fit-content; width: fit-content; max-width: 100%; margin-block-end: 20px; }
+.abw-statement {
+    margin: 0;
+    font-size: 30px;
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    margin: 18px 0 12px;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+.abw-statement-a,
+.abw-mark {
+    display: block;
+    width: -moz-fit-content;
+    width: fit-content;
+}
+/* الجزء الملوّن: ماركر أصفر ورا الكلام.
+   الحشو السفلي واسع شوي عشان الحركات (زي الكسرة) تفضل جوه الأصفر. */
+.abw-mark {
+    background: linear-gradient(to bottom, transparent 0 54%, var(--abw-yellow) 54% 100%);
+    color: var(--abw-ink);
+    padding: 0 0.24em;
+    border-radius: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .abw-mark { background: linear-gradient(to bottom, transparent 0 46%, rgba(217,180,85,0.42) 46% 100%); }
+}
+:root[data-theme="dark"] .abw-mark { background: linear-gradient(to bottom, transparent 0 46%, rgba(217,180,85,0.42) 46% 100%); }
+/* اسم الشاعر: توقيع صغير على الطرف البعيد من البيت */
+.abw-attrib {
+    margin: 12px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--abw-ink-2);
+    text-align: end;
 }
 .abw-hero-line { font-size: 17px; line-height: 1.8; color: var(--abw-ink-2); margin: 0; max-width: 30rem; }
 .abw-hero-cta {
@@ -446,17 +685,26 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 .abw-hero-cta:hover { transform: translate(0, -2px); }
 
-.abw-hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+.abw-hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
 .abw-portrait {
     margin: 0;
     width: 100%;
-    border: 2px solid var(--abw-ink);
+    padding: 0;
+    background: transparent;
+    border: 3px solid var(--abw-ink);
     border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
-    box-shadow: -6px 6px 0 var(--abw-shadow);
+    box-shadow: -12px 12px 0 var(--abw-yellow);
     overflow: hidden;
-    background: var(--abw-tint-2);
 }
-.abw-portrait img { display: block; width: 100%; height: auto; }
+/* إطار أسود رفيع حوالين الصورة، والأصفر بلوك وراها */
+.abw-portrait img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+}
 
 /* sections */
 .abw-heading {
@@ -602,11 +850,14 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 @media (min-width: 768px) {
     body { font-size: 17px; }
     .abw-band { padding-block: 92px; }
-    .abw-hero { padding-block: 104px 96px; }
+    .abw-hero { padding-block: 84px 84px; }
     .abw-inner { padding-inline: 36px; }
-    .abw-name { font-size: 60px; margin-top: 22px; }
-    .abw-hero-grid { grid-template-columns: minmax(0, 1fr) 272px; gap: 40px; }
-    .abw-name { font-size: 46px; }
+    .abw-hero .abw-inner { max-width: 56rem; }
+    .abw-hero-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+    .abw-statement { font-size: 46px; }
+    .abw-attrib { font-size: 15.5px; margin-top: 14px; }
+    .abw-hero-top { margin-block-end: 34px; }
+    .abw-portrait { max-width: none; }
     .abw-hero-line { max-width: none; }
     .abw-cta-value { font-size: 20px; }
     .abw-hero-line { font-size: 18px; }
@@ -783,18 +1034,38 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 <body>
 <div class="abw-page">
 
+<header class="abw-nav">
+  <div class="abw-nav-inner">
+    <nav class="abw-nav-links" aria-label="أقسام الصفحة">
+      <a class="abw-nav-link" href="#about" data-label="عنّي" data-tools="pen star spark">عنّي</a>
+      <a class="abw-nav-link" href="#work" data-label="مكان الشغل" data-tools="briefcase brush pentool">مكان الشغل</a>
+      <a class="abw-nav-link" href="#montage" data-label="المونتاج" data-tools="scissors film play">المونتاج</a>
+      <a class="abw-nav-link" href="#contact" data-label="تواصل" data-tools="mail phone send">تواصل</a>
+    </nav>
+    <button class="abw-theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الليلي">
+      <span class="abw-theme-opt" data-mode="light">فاتح</span>
+      <span class="abw-theme-opt" data-mode="dark">ليلي</span>
+    </button>
+  </div>
+</header>
+
 <section class="abw-band abw-hero">
   <div class="abw-inner">
+    <div class="abw-hero-top">
+      <p class="abw-eyebrow">
+        <span class="abw-chip">شغل شخصي</span>
+        <span>عبدالرحمن وليد</span>
+      </p>
+    </div>
     <div class="abw-hero-grid">
       <div class="abw-hero-text">
-        <div class="abw-hero-tags">
-          <span class="abw-chip">شغل شخصي</span>
-          <button class="abw-theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الليلي">
-            <span class="abw-theme-opt" data-mode="light">فاتح</span>
-            <span class="abw-theme-opt" data-mode="dark">ليلي</span>
-          </button>
-        </div>
-        <h1 class="abw-name">عبدالرحمن وليد</h1>
+      <div class="abw-hero-verse">
+        <h1 class="abw-statement" id="abw-statement">
+          <span class="abw-statement-a">إذا غامرتَ في شرفٍ مرومِ</span>
+          <mark class="abw-mark">فلا تقنع بما دون النجومِ</mark>
+        </h1>
+        <p class="abw-attrib" id="abw-attrib">المتنبي</p>
+      </div>
         <p class="abw-hero-line">فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.</p>
         <!-- زرار تحت الاسم: النص اللي جوه الوسم ده هو اللي بيتغيّر -->
         <a class="abw-hero-cta" href="#work">لو عايز تشوف شغلي من هنا</a>
@@ -806,7 +1077,7 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   </div>
 </section>
 
-<section class="abw-band abw-about">
+<section class="abw-band abw-about" id="about">
   <div class="abw-inner">
     <span class="abw-chip">عنّي</span>
     <div class="abw-prose">
@@ -1010,6 +1281,7 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   var box = document.getElementById('abw-work-data');
   var grid = document.getElementById('abw-grid');
   if (!box || !grid) return;
+  var L = window.abwLabel || function (k, f) { return f; };
 
   var raw = box.textContent || '';
   var blocks = raw.split(/^[ \t]*-{3,}[ \t]*$/m);
@@ -1045,8 +1317,8 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 
     var empty = document.createElement('span');
     empty.className = 'abw-card-empty';
-    empty.textContent = 'مفيش صورة';
-    media.appendChild(empty);
+    empty.textContent = L('مفيش صورة', 'مفيش صورة');
+    if (empty.textContent) media.appendChild(empty);
 
     if (e.image) {
       var img = document.createElement('img');
@@ -1073,21 +1345,27 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
       body.appendChild(p);
     }
 
+    var seeText = L('شوف الشغل', 'شوف الشغل');
     if (e.link) {
-      var href = e.link;
-      if (!/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = 'https://' + href;
-      var a = document.createElement('a');
-      a.className = 'abw-card-link';
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'شوف الشغل';
-      body.appendChild(a);
+      if (seeText) {
+        var href = e.link;
+        if (!/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = 'https://' + href;
+        var a = document.createElement('a');
+        a.className = 'abw-card-link';
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = seeText;
+        body.appendChild(a);
+      }
     } else {
-      var nl = document.createElement('span');
-      nl.className = 'abw-card-nolink';
-      nl.textContent = 'شغلك هنا';
-      body.appendChild(nl);
+      var noLinkText = L('شغلك هنا', 'شغلك هنا');
+      if (noLinkText) {
+        var nl = document.createElement('span');
+        nl.className = 'abw-card-nolink';
+        nl.textContent = noLinkText;
+        body.appendChild(nl);
+      }
     }
 
     card.appendChild(body);
@@ -1105,6 +1383,7 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   var box = document.getElementById('abw-montage-data');
   var grid = document.getElementById('abw-montage-grid');
   if (!box || !grid) return;
+  var L = window.abwLabel || function (k, f) { return f; };
 
   var raw = box.textContent || '';
   var blocks = raw.split(/^[ \t]*-{3,}[ \t]*$/m);
@@ -1148,8 +1427,8 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 
     var empty = document.createElement('span');
     empty.className = 'abw-card-empty';
-    empty.textContent = 'مكان الفيديو';
-    media.appendChild(empty);
+    empty.textContent = L('مكان الفيديو', 'مكان الفيديو');
+    if (empty.textContent) media.appendChild(empty);
 
     if (e.image) {
       var img = document.createElement('img');
@@ -1206,29 +1485,38 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
       body.appendChild(p);
     }
 
+    var ytText = L('شوف على يوتيوب', 'شوف على يوتيوب');
+    var seeText = L('شوف الشغل', 'شوف الشغل');
     if (id) {
-      var yt = document.createElement('a');
-      yt.className = 'abw-card-link';
-      yt.href = 'https://www.youtube.com/watch?v=' + id;
-      yt.target = '_blank';
-      yt.rel = 'noopener';
-      yt.textContent = 'شوف على يوتيوب';
-      body.appendChild(yt);
+      if (ytText) {
+        var yt = document.createElement('a');
+        yt.className = 'abw-card-link';
+        yt.href = 'https://www.youtube.com/watch?v=' + id;
+        yt.target = '_blank';
+        yt.rel = 'noopener';
+        yt.textContent = ytText;
+        body.appendChild(yt);
+      }
     } else if (e.link) {
-      var href = e.link;
-      if (!/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = 'https://' + href;
-      var a = document.createElement('a');
-      a.className = 'abw-card-link';
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'شوف الشغل';
-      body.appendChild(a);
+      if (seeText) {
+        var href = e.link;
+        if (!/^(https?:\/\/|mailto:|tel:)/i.test(href)) href = 'https://' + href;
+        var a = document.createElement('a');
+        a.className = 'abw-card-link';
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = seeText;
+        body.appendChild(a);
+      }
     } else {
-      var nl = document.createElement('span');
-      nl.className = 'abw-card-nolink';
-      nl.textContent = 'الفيديو هنا';
-      body.appendChild(nl);
+      var noLinkText = L('الفيديو هنا', 'الفيديو هنا');
+      if (noLinkText) {
+        var nl = document.createElement('span');
+        nl.className = 'abw-card-nolink';
+        nl.textContent = noLinkText;
+        body.appendChild(nl);
+      }
     }
 
     card.appendChild(body);
@@ -1574,6 +1862,88 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 </script>
 
 <script>
+/* الشريط اللي فوق وعنوان الصفحة: بيقروا من البلوكات اللي فوق.
+   أي كلمة فاضية = مش بتظهر. */
+(function () {
+  var L = window.abwLabel || function (k, f) { return f; };
+
+  var links = document.querySelectorAll('.abw-nav-link');
+  for (var i = links.length - 1; i >= 0; i--) {
+    var key = links[i].getAttribute('data-label');
+    var text = L(key, links[i].textContent).trim();
+    if (!text) { links[i].parentNode.removeChild(links[i]); }
+    else { links[i].textContent = text; }
+  }
+
+  var box = document.getElementById('abw-hero-data');
+  var h1 = document.getElementById('abw-statement');
+  if (!box || !h1) return;
+  var H = window.abwHero || function (k, f) { return f; };
+  var first = H('السطر الأول', '').trim();
+  var mark = H('السطر الملوّن', '').trim();
+  while (h1.firstChild) h1.removeChild(h1.firstChild);
+  if (first) {
+    var a = document.createElement('span');
+    a.className = 'abw-statement-a';
+    a.textContent = first;
+    h1.appendChild(a);
+  }
+  if (mark) {
+    if (first) h1.appendChild(document.createTextNode(' '));
+    var b = document.createElement('mark');
+    b.className = 'abw-mark';
+    b.textContent = mark;
+    h1.appendChild(b);
+  }
+  if (!first && !mark) { h1.hidden = true; }
+
+  var attrib = document.getElementById('abw-attrib');
+  var who = H('الشاعر', '').trim();
+  if (attrib) {
+    if (who) { attrib.textContent = who; }
+    else { attrib.parentNode.removeChild(attrib); }
+  }
+})();
+
+/* الشريط: بيعرّف القسم اللي انت واقف فيه.
+   الأقسام اللي ملهاش لينك في الشريط (زي الكويز) بتخلي اللي قبلها شغال. */
+(function () {
+  var links = document.querySelectorAll('.abw-nav-link');
+  if (!links.length) return;
+  var byId = {};
+  for (var i = 0; i < links.length; i++) {
+    var id = (links[i].getAttribute('href') || '').replace('#', '');
+    if (id) byId[id] = links[i];
+  }
+  var secs = [];
+  var all = document.querySelectorAll('section[id], footer[id]');
+  for (var j = 0; j < all.length; j++) secs.push(all[j]);
+  if (!secs.length) return;
+
+  function update() {
+    var y = window.pageYOffset;
+    var line = y + Math.round(window.innerHeight * 0.4);
+    var at = -1;
+    for (var k = 0; k < secs.length; k++) {
+      if (secs[k].getBoundingClientRect().top + y <= line) at = k;
+    }
+    var target = null;
+    var atBottom = (y + window.innerHeight) >= (document.documentElement.scrollHeight - 8);
+    for (var m = (atBottom ? secs.length - 1 : at); m >= 0; m--) {
+      if (byId[secs[m].id]) { target = byId[secs[m].id]; break; }
+    }
+    for (var n = 0; n < links.length; n++) links[n].classList.remove('is-current');
+    if (target) target.classList.add('is-current');
+  }
+
+  var onScroll = update;
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+
+<script>
 /* زرار فاتح / ليلي: بيغيّر الوضع، بيحفظ الاختيار، وبيحدّث لون شريط المتصفح */
 (function () {
   var KEY = 'abw-theme';
@@ -1617,5 +1987,58 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
   }
 })();
 </script>
+<script>
+/* ==========================================================
+   لمّة الأدوات: لما تقف بالماوس على اسم قسم، بتطلع أدوات
+   صغيرة مكان المؤشر. عايز تغيّر أدوات قسم؟ عدّل data-tools
+   اللي جنبه فوق في الشريط، ولو عايز أدوات جديدة ضيفها هنا.
+   ========================================================== */
+(function () {
+  var ICONS = {
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 012.8 2.8L8 18.3 4 20z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.9l-5.3 2.7 1.1-5.8L3.5 9.7l5.9-.8z"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg>',
+    briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5h18v10.5H3zM9 8.5V5.5h6v3"/></svg>',
+    brush: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3.5l5.5 5.5-9 9H6.5V13z"/><path d="M4.5 21c2.8 0 4.5-1.6 4.5-4"/></svg>',
+    pentool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17.5c4 0 4-11 7.5-11s4 7.5 7.5 7.5"/><circle cx="4.5" cy="17.5" r="1.6"/><circle cx="19.5" cy="14" r="1.6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4.5M16 20v-6M21 20H3"/></svg>',
+    scissors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4l11 12.5M17.5 4L6.5 16.5"/><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/></svg>',
+    film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h3.5l1.7 4.2-2.4 1.6a12.5 12.5 0 005.9 5.9l1.6-2.4 4.2 1.7V18a2.5 2.5 0 01-2.7 2.5C10.4 19.8 4.2 13.6 3.5 6.2A2.5 2.5 0 016 3.5z"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L11 13M21 3l-6.5 18-3.5-8-8-3.5z"/></svg>'
+  };
+
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  var float = document.createElement('div');
+  float.className = 'abw-tools-float';
+  float.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(float);
+
+  function place(x, y) {
+    var pad = 54;
+    var cx = Math.max(pad, Math.min(window.innerWidth - pad, x));
+    float.style.transform = 'translate(' + cx + 'px,' + (y + 16) + 'px) translate(-50%, 0)';
+  }
+
+  var links = document.querySelectorAll('.abw-nav-link[data-tools]');
+  Array.prototype.forEach.call(links, function (link) {
+    var names = (link.getAttribute('data-tools') || '').trim().split(/\s+/);
+    link.addEventListener('mouseenter', function (e) {
+      float.innerHTML = names.map(function (n, i) {
+        return '<span class="abw-toolchip" style="--i:' + i + '">' + (ICONS[n] || '') + '</span>';
+      }).join('');
+      place(e.clientX, e.clientY);
+      float.classList.add('is-on');
+    });
+    link.addEventListener('mousemove', function (e) { place(e.clientX, e.clientY); });
+    link.addEventListener('mouseleave', function () { float.classList.remove('is-on'); });
+  });
+})();
+</script>
+</body>
 </body>
 </html>
