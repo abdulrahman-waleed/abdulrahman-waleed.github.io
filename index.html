@@ -1450,37 +1450,38 @@ body.abw-lb-open { overflow: hidden; }
 </script>
 
 <!-- ===== محطات بداية الجرافيك =====
-     كل محطة ليها بلوك صغير: السنة، العنوان، الوصف، الصورة.
+     زي محطات المونتاج بالظبط: حيطة صور بتلف بالسحب، وكل محطة ليها
+     السنة، العنوان، الوصف، الصورة.
      الصورة: اسم ملف تحطه جنب index.html (زي gbegin-1.jpg).
-     سيب كل حاجة فاضية = القسم يظهر من غير محطات. -->
+     سيب العنوان والوصف فاضيين = الكارت يبان مكان صورة من غير كلام. -->
 <script type="text/plain" id="abw-gbegin-data">
-المحطة 1
+المحطة ١
 --------------------------------------------------
 السنة: 
 العنوان: 
 الوصف: 
-الصورة: 
+الصورة: gbegin-1.jpg
 --------------------------------------------------
-المحطة 2
---------------------------------------------------
-السنة: 
-العنوان: 
-الوصف: 
-الصورة: 
---------------------------------------------------
-المحطة 3
+المحطة ٢
 --------------------------------------------------
 السنة: 
 العنوان: 
 الوصف: 
-الصورة: 
+الصورة: gbegin-2.jpg
 --------------------------------------------------
-المحطة 4
+المحطة ٣
 --------------------------------------------------
 السنة: 
 العنوان: 
 الوصف: 
-الصورة: 
+الصورة: gbegin-3.jpg
+--------------------------------------------------
+المحطة ٤
+--------------------------------------------------
+السنة: 
+العنوان: 
+الوصف: 
+الصورة: gbegin-4.jpg
 </script>
 
 <section class="abw-band abw-begin" id="gbegin">
@@ -1489,16 +1490,15 @@ body.abw-lb-open { overflow: hidden; }
     <h2 class="abw-heading" data-t="عنوان بداية الجرافيك">منين بدأت في الجرافيك</h2>
     <p class="abw-lead" data-t="سطر بداية الجرافيك"></p>
 
-    <div class="abw-gline-wrap">
-      <div class="abw-gcol">
-        <figure class="abw-begin-photo">
-          <span class="abw-card-empty">مكان الصورة</span>
-          <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
-        </figure>
-        <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
-      </div>
-      <div class="abw-gline" id="abw-gbegin-line"></div>
+    <div class="abw-begin-hero">
+      <figure class="abw-begin-photo">
+        <span class="abw-card-empty">مكان الصورة</span>
+        <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
+      </figure>
+      <p class="abw-begin-story" data-t="حكاية بداية الجرافيك"></p>
     </div>
+
+    <div class="abw-wall-host" id="abw-gbegin-strip"></div>
   </div>
 </section>
 
@@ -1753,12 +1753,17 @@ body.abw-lb-open { overflow: hidden; }
 /* ===== حيطة «منين بدأت»: مشهد three.js 3d ===== */
 .abw-wall-host { position: relative; margin-top: 26px; display: flex; justify-content: center; }
 .abw-wall-cv { display: block; flex: 0 0 auto; width: min(1320px, calc(100vw - 28px)); height: min(590px, calc((100vw - 28px) * 0.45)); touch-action: pan-y; cursor: pointer; }
-.abw-wlist { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.abw-wlist { display: none; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .abw-wcell { margin: 0; }
 .abw-wcell .abw-wcell-photo {
     margin: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--abw-ink);
-    background: var(--abw-paper); aspect-ratio: 4 / 3;
+    background: var(--abw-paper); aspect-ratio: 4 / 3; min-height: 110px; position: relative;
 }
+.abw-wcell .abw-wcell-photo::after {
+    content: 'مكان الصورة'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; opacity: .45;
+}
+.abw-wcell .abw-wcell-photo:has(img)::after { content: none; }
 .abw-wcell .abw-wcell-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .abw-wcell h3 { margin: 9px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
 .abw-wcell p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.75; opacity: .78; }
@@ -2912,15 +2917,15 @@ body.abw-lb-open { overflow: hidden; }
    كل واحدة معاها مستطيل كلام مربوط بخيط مرن. الصور بتطلع من العمق واحدة ورا
    التانية، واللي تقف عليها أو تلمسها تطلع قصادك والباقي يبعد ويميل.
    اسحب يمين/شمال تلف الحيطة. على الموبايل الضيق أو لو WebGL مش متاح: كروت عادية. */
-(async function () {
-  const host = document.getElementById('abw-mbegin-strip');
-  const data = document.getElementById('abw-mbegin-data');
+async function buildWall(hostId, dataId) {
+  const host = document.getElementById(hostId);
+  const data = document.getElementById(dataId);
   if (!host || !data) return;
 
   const blocks = (data.textContent || '').split(/^[ \t]*-{3,}[ \t]*$/m);
   const items = [];
   const pick = (t, k) => {
-    const m = t.match(new RegExp(k + '\\s*:\\s*(.+)'));
+    const m = t.match(new RegExp('^[ \\t]*' + k + '[ \\t]*:[ \\t]*(.*)$', 'm'));
     return m ? m[1].trim() : '';
   };
   blocks.forEach(function (b) {
@@ -2991,6 +2996,15 @@ body.abw-lb-open { overflow: hidden; }
     g.fillStyle = PAPER; rr(g, 4, 4, W - 8, H - 8, 22); g.fill();
     g.strokeStyle = INK; g.lineWidth = 5; rr(g, 4, 4, W - 8, H - 8, 22); g.stroke();
     g.direction = 'rtl'; g.textAlign = 'right';
+    if (!it.s && !it.t && !it.d) {
+      g.globalAlpha = .34; g.setLineDash([10, 9]); g.lineWidth = 3; g.strokeStyle = INK;
+      rr(g, 12, 12, W - 24, H - 24, 18); g.stroke(); g.setLineDash([]);
+      g.fillStyle = INK; g.font = '700 26px "Noto Kufi Arabic",sans-serif';
+      g.fillText('العنوان هنا', W - pad, 92);
+      g.font = '400 21px "Noto Kufi Arabic",sans-serif';
+      g.fillText('والوصف هنا', W - pad, 138);
+      const t0 = new THREE.CanvasTexture(c); t0.colorSpace = THREE.SRGBColorSpace; t0.anisotropy = 4; return t0;
+    }
     g.fillStyle = GOLD; g.font = '700 20px "Noto Kufi Arabic",sans-serif';
     g.fillText(it.s, W - pad, 52);
     g.fillStyle = INK; g.font = '800 30px "Noto Kufi Arabic",sans-serif';
@@ -3016,6 +3030,24 @@ body.abw-lb-open { overflow: hidden; }
     g.fillStyle = gr; g.fillRect(0, 0, S, S);
     return new THREE.CanvasTexture(c);
   }
+  function slotTexture() {
+    const W = 472, H = 354;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+    g.globalAlpha = .28; g.setLineDash([14, 12]); g.lineWidth = 4;
+    g.strokeStyle = INK; rr(g, 26, 26, W - 52, H - 52, 26); g.stroke();
+    g.setLineDash([]); g.globalAlpha = .40;
+    g.lineWidth = 5; g.strokeStyle = INK;
+    rr(g, W / 2 - 46, H / 2 - 74, 92, 70, 12); g.stroke();
+    g.beginPath(); g.arc(W / 2 - 20, H / 2 - 52, 9, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.moveTo(W / 2 - 40, H / 2 + 0); g.lineTo(W / 2 - 8, H / 2 - 34); g.lineTo(W / 2 + 22, H / 2 + 0); g.closePath(); g.fill();
+    g.globalAlpha = .50;
+    g.direction = 'rtl'; g.textAlign = 'center'; g.fillStyle = INK;
+    g.font = '700 28px "Noto Kufi Arabic",sans-serif';
+    g.fillText('مكان الصورة', W / 2, H / 2 + 60);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
   const SHADOW = shadowTexture();
 
   const CARD_W = 236, CARD_H = 177, GAP = 286;
@@ -3033,7 +3065,7 @@ body.abw-lb-open { overflow: hidden; }
 
     const card = new THREE.Mesh(
       new THREE.PlaneGeometry(CARD_W, CARD_H),
-      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: slotTexture(), transparent: true, opacity: 0, depthWrite: false })
     );
     card.position.set(x, 0, z); card.rotation.y = rotY; wall.add(card);
 
@@ -3043,11 +3075,11 @@ body.abw-lb-open { overflow: hidden; }
     );
     sh.position.set(x, -CARD_H * 0.62, z - 6); sh.rotation.x = -0.15; wall.add(sh);
 
-    const above = (i % 2 === 0);
-    const lx = x + (i === 0 ? 46 : i === items.length - 1 ? -46 : (i % 2 ? -30 : 30));
-    const ly = above ? 146 : -116;
+    const above = true;
+    const lx = x + (i === 0 ? 26 : i === items.length - 1 ? -26 : (i % 2 ? -14 : 14));
+    const ly = above ? 160 : -124;
     const lab = new THREE.Mesh(
-      new THREE.PlaneGeometry(228, 124),
+      new THREE.PlaneGeometry(206, 112),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
     );
     lab.position.set(lx, ly, z + 90); wall.add(lab);
@@ -3058,17 +3090,19 @@ body.abw-lb-open { overflow: hidden; }
     );
     wall.add(thread);
 
-    st.push({ card, frame, sh, lab, thread, x, rotY, z, above, base: { lx, ly }, hv: 0, e: 0, ph: i * 1.3, sp: { x: 0, y: 0, vx: 0, vy: 0 } });
+    st.push({ card, frame, sh, lab, thread, x, rotY, z, above, base: { lx, ly }, hv: 0, e: 0, ph: i * 1.3, sp: { x: lx, y: ly, vx: 0, vy: 0 } });
 
-    const im = new Image();
-    im.onload = function () {
-      const t = new THREE.Texture(im);
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true;
-      card.material.map = t; card.material.needsUpdate = true;
-      lab.material.map = labelTexture(it); lab.material.needsUpdate = true;
-      if (reduce) { step(16); renderer.render(scene, camera); }
-    };
-    im.src = it.img;
+    if (it.img) {
+      const im = new Image();
+      im.onload = function () {
+        const t = new THREE.Texture(im);
+        t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true;
+        card.material.map = t; card.material.needsUpdate = true;
+        if (reduce) { step(16); renderer.render(scene, camera); }
+      };
+      im.src = it.img;
+    }
+    lab.material.map = labelTexture(it); lab.material.needsUpdate = true;
   });
 
   /* تفاعل */
@@ -3183,7 +3217,7 @@ body.abw-lb-open { overflow: hidden; }
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* الميول بيخلّي أطراف الحيطة تخرج بره الكادر، فبنبعد الكاميرا قد ما يلزم بس */
-    const needW = 3 * GAP + CARD_W + 70;
+    const needW = Math.max(3, items.length - 1) * GAP + CARD_W + 230;
     const halfTan = Math.tan(camera.fov * Math.PI / 360);
     camera.position.z = Math.max(560, needW / (2 * halfTan * (w / h)));
     camera.updateProjectionMatrix();
@@ -3214,7 +3248,10 @@ body.abw-lb-open { overflow: hidden; }
   }
   if (reduce) { T = 4000; step(16); renderer.render(scene, camera); }
   else start();
-})();
+}
+
+buildWall('abw-mbegin-strip', 'abw-mbegin-data');
+buildWall('abw-gbegin-strip', 'abw-gbegin-data');
 </script>
 
 
