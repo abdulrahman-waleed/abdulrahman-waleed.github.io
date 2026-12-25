@@ -615,6 +615,20 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 .abw-lead { font-size: 17px; line-height: 1.8; margin: 0; opacity: 0.85; max-width: 32rem; }
 .abw-note { font-size: 14.5px; line-height: 1.75; margin: 22px 0 0; opacity: 0.7; }
+.abw-about-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 20px; align-items: start; }
+@media (min-width: 760px) {
+    .abw-about-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 30px; }
+}
+.abw-about-photo {
+    margin: 0;
+    border: 2px solid var(--abw-ink);
+    border-radius: var(--abw-r-sm) var(--abw-r-lg) var(--abw-r-sm) var(--abw-r-lg);
+    box-shadow: -8px 8px 0 var(--abw-yellow);
+    background: var(--abw-tint-2);
+    overflow: hidden;
+}
+.abw-about-photo img { display: block; width: 100%; height: auto; }
+
 .abw-prose { margin-top: 20px; max-width: 34rem; }
 .abw-prose p { font-size: 17.5px; line-height: 1.9; margin: 0 0 14px; }
 .abw-prose p:last-child { margin-bottom: 0; }
@@ -743,6 +757,51 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 }
 .abw-hero-icons a:hover { transform: translate(0, -2px); opacity: 1; border-color: var(--abw-ink); }
 .abw-hero-icons svg { display: block; width: 15px; height: 15px; fill: currentColor; }
+
+/* ===== أيقونة يوتيوب 3D عايمة في الهيرو =====
+   مش لينك، منظر بس. pointer-events: none عشان متعطّلش أي حاجة تحتها. */
+.abw-yt3d {
+    position: absolute;
+    inset-inline-start: 10px;
+    bottom: 10px;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 14px 18px rgba(23, 21, 15, 0.16));
+}
+.abw-yt3d canvas { display: block; width: 100% !important; height: 100% !important; }
+@media (max-width: 719px) {
+    .abw-yt3d { width: 96px; height: 96px; bottom: 4px; inset-inline-start: 4px; }
+}
+
+/* ===== الأيقونات الصغيرة المبثوثة =====
+   صورة مرسومة بـ three.js مرة واحدة، وكل واحدة بتطفو لوحدها.
+   منظر بس: pointer-events: none عشان متعطّلش أي كليك تحتها. */
+.abw-yt3d-s {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+    transform: rotate(var(--r, 0deg)) scale(var(--s, 1));
+    filter: drop-shadow(0 10px 14px rgba(23, 21, 15, 0.14));
+    animation: abw-yt-float 7s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+.abw-yt3d-s img { display: block; width: 100%; height: 100%; }
+@keyframes abw-yt-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .abw-yt3d-s { animation: none; }
+}
+@media (max-width: 719px) {
+    .abw-yt3d-s { width: 44px; height: 44px; opacity: 0.85; }
+    .abw-yt3d-s.is-sm-hide { display: none; }
+}
 .abw-cta {
     text-decoration: none;
     color: var(--abw-cream);
@@ -798,7 +857,7 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
     .abw-hero { padding-block: 84px 84px; }
     .abw-inner { padding-inline: 36px; }
     .abw-hero .abw-inner { max-width: 56rem; }
-    .abw-hero-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+    .abw-hero-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; }
     .abw-statement { font-size: 46px; }
     .abw-attrib { font-size: 15.5px; margin-top: 14px; }
     .abw-hero-top { margin-block-end: 34px; }
@@ -1413,10 +1472,11 @@ body.abw-lb-open { overflow: hidden; }
         </div>
       </div>
       <figure class="abw-portrait">
-        <img src="portrait.jpg" width="1000" height="1250" alt="صورة عبدالرحمن وليد">
+        <img src="portrait-hero.jpg" width="1000" height="1250" alt="صورة عبدالرحمن وليد" onerror="this.onerror=null;this.src='portrait.jpg'">
       </figure>
     </div>
   </div>
+  <div class="abw-yt3d" id="abw-yt3d" aria-hidden="true"></div>
 </section>
 
 <!-- ===== كلمات قسم «عنّي» ===== -->
@@ -1431,11 +1491,16 @@ body.abw-lb-open { overflow: hidden; }
 <section class="abw-band abw-about" id="about">
   <div class="abw-inner">
     <span class="abw-chip" data-t="شيب عني">عنّي</span>
-    <div class="abw-prose">
-      <p data-t="كلام عني ١">أنا عبدالرحمن، بشتغل في الفيديو والتصميم.</p>
-      <p data-t="كلام عني ٢">المونتاج والإعلانات القصيرة والهوية البصرية هي اللي بحب أشتغل فيها، وبحاول كل شغل يطلع نضيف وواضح من غير زحمة.</p>
-      <p data-t="كلام عني ٣">الصفحة دي فيها شغلي، وكل ما يخلص مشروع هتلاقيه هنا.</p>
-      <p data-t="كلام عني ٤"></p>
+    <div class="abw-about-grid">
+      <div class="abw-prose">
+        <p data-t="كلام عني ١">أنا عبدالرحمن، بشتغل في الفيديو والتصميم.</p>
+        <p data-t="كلام عني ٢">المونتاج والإعلانات القصيرة والهوية البصرية هي اللي بحب أشتغل فيها، وبحاول كل شغل يطلع نضيف وواضح من غير زحمة.</p>
+        <p data-t="كلام عني ٣">الصفحة دي فيها شغلي، وكل ما يخلص مشروع هتلاقيه هنا.</p>
+        <p data-t="كلام عني ٤"></p>
+      </div>
+      <figure class="abw-about-photo">
+        <img src="portrait.jpg" width="1000" height="1250" alt="صورة عبدالرحمن وليد" loading="lazy">
+      </figure>
     </div>
   </div>
 </section>
@@ -3254,6 +3319,169 @@ buildWall('abw-mbegin-strip', 'abw-mbegin-data');
 buildWall('abw-gbegin-strip', 'abw-gbegin-data');
 </script>
 
+<script type="module">
+/* ===== أيقونات يوتيوب 3D =====
+   واحدة كبيرة عايمة في الهيرو (مشهد حي)، وتسعة صغيرة مبثوثة في الصفحة.
+   الصغيرة بتترسم مرة واحدة بـ three.js وتتحول صورة، عشان الصفحة متفتحش
+   عشر سياقات WebGL. كلها منظر، مش لينكات، ومش بتاخد كليك.
+   prefers-reduced-motion: بتقف ساكنة. لو WebGL مش متاح: مفيش حاجة تظهر. */
+(async function () {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.WebGLRenderingContext) return;
+
+  let THREE;
+  try { THREE = await import('three'); } catch (e) { return; }
+
+  const RED = 0xe62117, WHITE = 0xffffff;
+
+  function roundRect(w, h, r) {
+    const sh = new THREE.Shape();
+    const x = -w / 2, y = -h / 2;
+    sh.moveTo(x + r, y);
+    sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r);
+    sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r);
+    sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+    return sh;
+  }
+
+  function makeBadge() {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(roundRect(3.1, 2.16, 0.52), { depth: 0.42, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 18 }),
+      new THREE.MeshStandardMaterial({ color: RED, metalness: 0.18, roughness: 0.42 })
+    );
+    body.position.z = -0.21;
+    g.add(body);
+
+    const tri = new THREE.Shape();
+    tri.moveTo(-0.40, -0.62); tri.lineTo(0.66, 0); tri.lineTo(-0.40, 0.62); tri.closePath();
+    const play = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(tri, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 }),
+      new THREE.MeshStandardMaterial({ color: WHITE, metalness: 0.05, roughness: 0.55 })
+    );
+    play.position.set(0.04, 0, 0.24);
+    g.add(play);
+    return g;
+  }
+
+  function lightScene(scene) {
+    scene.add(new THREE.AmbientLight(0xffffff, 2.1));
+    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 4, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(3, -2, 3); scene.add(rim);
+  }
+
+  /* ---------- الواحدة الكبيرة في الهيرو ---------- */
+  const host = document.getElementById('abw-yt3d');
+  if (host) {
+    let renderer = null;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      host.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 0, 6.4);
+      lightScene(scene);
+      const badge = makeBadge();
+      scene.add(badge);
+
+      function resize() {
+        const w = host.clientWidth || 150, h = host.clientHeight || 150;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(host);
+      window.addEventListener('resize', resize);
+
+      let px = 0, py = 0, tx = 0, ty = 0;
+      window.addEventListener('pointermove', function (e) {
+        tx = (e.clientX / window.innerWidth) * 2 - 1;
+        ty = (e.clientY / window.innerHeight) * 2 - 1;
+      }, { passive: true });
+
+      let visible = true;
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(host);
+      }
+
+      let t0 = 0, raf = null;
+      function draw(now) {
+        raf = null;
+        if (!t0) t0 = now;
+        const t = (now - t0) / 1000;
+        px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+        badge.rotation.y = Math.sin(t * 0.55) * 0.42 + px * 0.35;
+        badge.rotation.x = Math.sin(t * 0.42) * 0.10 + py * 0.22;
+        badge.position.y = Math.sin(t * 0.9) * 0.10;
+        renderer.render(scene, camera);
+        if (visible) raf = requestAnimationFrame(draw);
+      }
+
+      if (reduce) {
+        badge.rotation.y = -0.32; badge.rotation.x = 0.08;
+        renderer.render(scene, camera);
+      } else {
+        raf = requestAnimationFrame(draw);
+      }
+    }
+  }
+
+  /* ---------- التسعة الصغيرة المبثوثة ---------- */
+  /* كل واحدة: القسم اللي تتحط جواه، مكانها، حجمها، ميلها، وتأخير حركتها. */
+  const SPOTS = [
+    { sel: '.abw-hero',        css: 'left:4%;top:14%;--s:.62;--r:-13deg;--d:-1.2s' },
+    { sel: '.abw-hero',        css: 'left:9%;bottom:20%;--s:.44;--r:9deg;--d:-3.4s', sm: 1 },
+    { sel: '#about',           css: 'left:3%;top:20%;--s:.8;--r:-8deg;--d:-2.1s' },
+    { sel: '#gbegin',          css: 'right:3%;top:16%;--s:.7;--r:14deg;--d:-4.6s', sm: 1 },
+    { sel: '#work',            css: 'left:4%;bottom:14%;--s:.75;--r:-16deg;--d:-0.7s' },
+    { sel: '#quiz',            css: 'right:2%;top:12%;--s:.6;--r:10deg;--d:-5.2s', sm: 1 },
+    { sel: '#mbegin',          css: 'left:2%;top:32%;--s:.68;--r:-6deg;--d:-2.8s' },
+    { sel: '#montage',         css: 'right:4%;bottom:12%;--s:.85;--r:12deg;--d:-1.7s' },
+    { sel: '.abw-tools',       css: 'left:3%;top:18%;--s:.7;--r:-10deg;--d:-3.9s', sm: 1 },
+    { sel: '.abw-contact',     css: 'right:5%;bottom:16%;--s:.8;--r:16deg;--d:-0.4s', sm: 1 }
+  ];
+
+  /* صورة واحدة من كل زاوية، وكل مكان ياخد واحدة منها. */
+  let sprites = [];
+  try {
+    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    r.setPixelRatio(2);
+    r.setSize(220, 220, false);
+    const sc = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    cam.position.set(0, 0, 6.4);
+    lightScene(sc);
+    const b = makeBadge();
+    sc.add(b);
+    [-0.55, -0.2, 0.18, 0.5].forEach(function (ry) {
+      b.rotation.y = ry; b.rotation.x = 0.10;
+      r.render(sc, cam);
+      sprites.push(r.domElement.toDataURL('image/png'));
+    });
+    r.dispose();
+  } catch (e) { sprites = []; }
+  if (!sprites.length) return;
+
+  SPOTS.forEach(function (spot, i) {
+    const band = document.querySelector(spot.sel);
+    if (!band) return;
+    const el = document.createElement('span');
+    el.className = 'abw-yt3d-s' + (spot.sm ? ' is-sm-hide' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('style', spot.css);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = sprites[i % sprites.length];
+    el.appendChild(img);
+    band.appendChild(el);
+  });
+})();
+</script>
+
 
 <script>
 /* نار عند الضغط: بتحيط بالزرار نفسه (مش جواه بس) وبتشتغل على أي نظام */
@@ -3423,25 +3651,7 @@ buildWall('abw-gbegin-strip', 'abw-gbegin-data');
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', resize);
 
-  /* نار دائمة على زرار الواتساب في الهيرو (نفس نار فاتح / ليلي) */
-  var heroWa = document.querySelector('.abw-hero-cta.is-wa');
-  if (heroWa) {
-    var nextAmb = 0, heroSeen = true;
-    if ('IntersectionObserver' in window) {
-      heroSeen = false;
-      new IntersectionObserver(function (en) {
-        heroSeen = en[0].isIntersecting;
-      }, { rootMargin: '120px' }).observe(heroWa);
-    }
-    (function ambient() {
-      var t = performance.now() / 1000;
-      if (heroSeen && !document.hidden && t >= nextAmb && heroWa.getBoundingClientRect().width) {
-        spawn(heroWa, true);
-        nextAmb = t + 0.5;
-      }
-      requestAnimationFrame(ambient);
-    })();
-  }
+  /* النار مشتغلة على الضغط بس — مفيش نار دائمة على زرار الواتساب. */
 })();
 </script>
 <script>
