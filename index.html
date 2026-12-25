@@ -1164,6 +1164,8 @@ body.abw-lb-open { overflow: hidden; }
     box-shadow: -8px 8px 0 var(--abw-yellow);
     overflow: hidden;
 }
+.abw-begin-photo.is-wide { aspect-ratio: 16 / 9; }
+
 .abw-begin-photo img {
     position: absolute;
     inset: 0;
@@ -1372,6 +1374,8 @@ body.abw-lb-open { overflow: hidden; }
 
 @media (min-width: 768px) {
     .abw-begin-hero { grid-template-columns: 1fr 1fr; gap: 36px; }
+    /* صورة الجرافيك عرضية (16:9)، فبتاخد مساحة أكبر من الكلام */
+    .abw-begin-hero.is-wide { grid-template-columns: 1.3fr 1fr; }
     .abw-begin-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .abw-begin-strip::before { inset-inline: 12.5%; }
 }
@@ -1555,8 +1559,8 @@ body.abw-lb-open { overflow: hidden; }
     <h2 class="abw-heading" data-t="عنوان بداية الجرافيك">منين بدأت في الجرافيك</h2>
     <p class="abw-lead" data-t="سطر بداية الجرافيك"></p>
 
-    <div class="abw-begin-hero">
-      <figure class="abw-begin-photo">
+    <div class="abw-begin-hero is-wide">
+      <figure class="abw-begin-photo is-wide">
         <span class="abw-card-empty">مكان الصورة</span>
         <img src="gbegin-main.jpg" alt="من شغل الجرافيك" loading="lazy" onerror="this.remove()">
       </figure>
@@ -1672,7 +1676,7 @@ body.abw-lb-open { overflow: hidden; }
       <p class="abw-rate-warn" id="abw-rate-warn" hidden>اختار عدد النجوم الأول.</p>
 
       <div class="abw-rate-fallback" id="abw-rate-fallback" hidden>
-        <p>التقييم بيروح على الإيميل. لو ميلك مفتحش، انسخ الكلام ده وابعته على abdowaleedmo2007@gmail.com:</p>
+        <p>التقييم بيروح على واتساب. لو واتساب مفتحش، انسخ الكلام ده وابعته على 01068470084:</p>
         <textarea id="abw-rate-copy" readonly rows="6"></textarea>
         <button class="abw-copy-btn" type="button" id="abw-rate-copybtn">انسخ الكلام</button>
         <span class="abw-copied" id="abw-rate-copied" hidden>اتنسخ</span>
@@ -1957,7 +1961,7 @@ body.abw-lb-open { overflow: hidden; }
 <script type="text/plain" class="abw-tblock" id="abw-contact-text">
 شيب تواصل: تواصل
 عنوان التواصل: لو عندك شغل؟
-سطر التواصل: أسهل طريقة توصلني: على الفيس أو الانستا ابعتلي التفاصيل هناك.
+سطر التواصل: أسهل طريقة توصلني: واتساب على 01068470084.
 </script>
 
 <!-- ===== لينكات التواصل ===== -->
@@ -1972,7 +1976,7 @@ body.abw-lb-open { overflow: hidden; }
   <div class="abw-inner">
     <span class="abw-chip" data-t="شيب تواصل">تواصل</span>
     <h2 class="abw-heading" data-t="عنوان التواصل">عندك شغل؟</h2>
-    <p class="abw-lead" data-t="سطر التواصل">أسهل طريقة توصلني: إيميل.</p>
+    <p class="abw-lead" data-t="سطر التواصل">أسهل طريقة توصلني: واتساب.</p>
     <div class="abw-social" id="abw-social" hidden></div>
     <p class="abw-mail-fallback" id="abw-mail-fallback" hidden></p>
 
@@ -2299,7 +2303,7 @@ body.abw-lb-open { overflow: hidden; }
   var elRes = document.getElementById('abw-quiz-result');
   if (!qbox || !card || !elRes) return;
 
-  var MAIL = 'abdowaleedmo2007@gmail.com';
+  var WA = '201068470084';
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
   function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
 
@@ -2402,7 +2406,7 @@ body.abw-lb-open { overflow: hidden; }
     elRes.appendChild(h);
 
     var p = document.createElement('p');
-    p.textContent = 'دي إجاباتك. دوس على الزرار وهتفتح في برنامج الإيميل، ولو مفتحش هتلاقي البريف تحت جاهز للنسخ.';
+    p.textContent = 'دي إجاباتك. دوس على الزرار وهتفتح في واتساب، ولو مفتحش هتلاقي البريف تحت جاهز للنسخ.';
     elRes.appendChild(p);
 
     var list = document.createElement('ul');
@@ -2423,15 +2427,14 @@ body.abw-lb-open { overflow: hidden; }
     body += '\nاسمي: \nوسيلة تواصل: \n\nمن صفحة: ' + location.href;
     elRes.appendChild(list);
 
-    var href = 'mailto:' + MAIL
-      + '?subject=' + encodeURIComponent('بريف شغل من الموقع')
-      + '&body=' + encodeURIComponent(body);
+    var href = 'https://wa.me/' + WA
+      + '?text=' + encodeURIComponent('بريف شغل من الموقع\n\n' + body);
 
     var fb = document.createElement('div');
     fb.className = 'abw-rate-fallback';
     fb.hidden = true;
     var fp = document.createElement('p');
-    fp.textContent = 'لو ميلك مفتحش، انسخ البريف ده وابعته على abdowaleedmo2007@gmail.com:';
+    fp.textContent = 'لو واتساب مفتحش، انسخ البريف ده وابعته على 01068470084:';
     fb.appendChild(fp);
     var ta = document.createElement('textarea');
     ta.readOnly = true;
@@ -2452,7 +2455,7 @@ body.abw-lb-open { overflow: hidden; }
     var a = document.createElement('a');
     a.className = 'abw-quiz-cta';
     a.href = href;
-    a.textContent = 'ابعت البريف في إيميل';
+    a.textContent = 'ابعت البريف في واتساب';
     a.addEventListener('click', function () { fb.hidden = false; });
     elRes.appendChild(a);
     elRes.appendChild(fb);
@@ -2487,7 +2490,7 @@ body.abw-lb-open { overflow: hidden; }
 (function () {
   var box = document.getElementById('abw-rate');
   if (!box) return;
-  var MAIL = 'abdowaleedmo2007@gmail.com';
+  var WA = '201068470084';
   var stars = [].slice.call(box.querySelectorAll('.abw-star'));
   var text = document.getElementById('abw-rate-text');
   var name = document.getElementById('abw-rate-name');
@@ -2531,9 +2534,8 @@ body.abw-lb-open { overflow: hidden; }
     var body = compose();
     copy.value = body;
     fb.hidden = false;
-    window.location.href = 'mailto:' + MAIL
-      + '?subject=' + encodeURIComponent('تقييم الموقع')
-      + '&body=' + encodeURIComponent(body);
+    window.location.href = 'https://wa.me/' + WA
+      + '?text=' + encodeURIComponent('تقييم الموقع\n\n' + body);
   });
 
   copyBtn.addEventListener('click', function () {
@@ -3118,7 +3120,7 @@ async function buildWall(hostId, dataId) {
   const CARD_W = 236, CARD_H = 177, GAP = 286;
   const st = [];
   items.forEach(function (it, i) {
-    const x = (i - (items.length - 1) / 2) * GAP;
+    const x = ((items.length - 1) / 2 - i) * GAP;   /* الأولى على اليمين — ترتيب عربي */
     const rotY = -(x / 860);
     const z = -Math.abs(x) / 3.4;
 
