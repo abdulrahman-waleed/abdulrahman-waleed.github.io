@@ -22,6 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7ecda" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <!-- ===== إزاي تعدّل =====
      كل قسم تحت ليه بلوك بيانات فوقه مباشرة، مكتوب في تعليق اسمه.
@@ -3627,5 +3629,6 @@ buildWall('abw-gbegin-strip', 'abw-gbegin-data');
   });
 })();
 </script>
+<script>if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
