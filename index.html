@@ -879,6 +879,18 @@ html[data-theme="dark"] .abw-theme-opt[data-mode="dark"] {
 .abw-teaser .abw-clients-list { margin: 0; }
 .abw-teaser .abw-pack-cta { width: auto; padding: 12px 24px; }
 
+/* ===== أحدث الأعمال ===== */
+.abw-latest { display: grid; gap: 18px; margin-top: 26px; justify-content: start; }
+.abw-latest-card { position: relative; border: 2px solid var(--abw-ink); border-radius: 20px; overflow: hidden; background: var(--abw-paper); box-shadow: -6px 6px 0 var(--abw-yellow); max-width: 420px; }
+.abw-latest-media { position: relative; aspect-ratio: 3 / 2; background: var(--abw-tint-2); overflow: hidden; }
+.abw-latest-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.abw-latest-body { padding: 14px 16px 16px; }
+.abw-latest-title { margin: 0 0 4px; font-size: 17px; }
+.abw-latest-meta { margin: 0; font-size: 13px; color: var(--abw-ink-3); }
+.abw-latest-badge { position: absolute; z-index: 2; top: 10px; inset-inline-start: 10px; padding: 4px 10px; border-radius: 999px; background: var(--abw-yellow); border: 1.5px solid var(--abw-ink); font-size: 12px; font-weight: 700; }
+@media (min-width: 768px) { .abw-latest { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); } }
+
+
 
 @media (min-width: 768px) {
     .abw-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1657,6 +1669,33 @@ body.abw-lb-open { overflow: hidden; }
 اللينك:
 الصورة: work-3.jpg
 </script>
+
+<!-- ===== كلمات «أحدث الأعمال» ===== -->
+<script type="text/plain" class="abw-tblock" id="abw-latest-text">
+شيب أحدث الأعمال: جديد
+عنوان أحدث الأعمال: أحدث الأعمال
+سطر أحدث الأعمال: آخر حاجة عملتها، وبتتحدّث كل ما أخلص شغل جديد.
+</script>
+
+<!-- ===== أحدث الأعمال =====
+كل شغل: العنوان، النوع، التاريخ، الصورة (اسم الملف جنب index.html). -->
+<script type="text/plain" id="abw-latest-data">
+شغل ١
+--------------------------------------------------
+العنوان: غلاف مذكرة
+النوع: جرافيك
+التاريخ: ديسمبر ٢٠٢٦
+الصورة: latest-1.jpg
+</script>
+
+<section class="abw-band abw-latest-band" id="latest">
+  <div class="abw-inner">
+    <span class="abw-chip" data-t="شيب أحدث الأعمال">جديد</span>
+    <h2 class="abw-heading" data-t="عنوان أحدث الأعمال">أحدث الأعمال</h2>
+    <p class="abw-lead" data-t="سطر أحدث الأعمال">آخر حاجة عملتها، وبتتحدّث كل ما أخلص شغل جديد.</p>
+    <div class="abw-latest" id="abw-latest"></div>
+  </div>
+</section>
 
 <section class="abw-band abw-work" id="work">
   <div class="abw-inner">
@@ -3830,6 +3869,57 @@ buildWall('abw-gbegin-strip', 'abw-gbegin-data');
     a.rel = 'noopener';
     a.textContent = 'اطلبه على واتساب';
     card.appendChild(a);
+    wrap.appendChild(card);
+  });
+})();
+</script>
+<script>
+/* أحدث الأعمال: بتتقري من البلوك اللي فوق */
+(function () {
+  var box = document.getElementById('abw-latest-data');
+  var wrap = document.getElementById('abw-latest');
+  if (!box || !wrap) return;
+  box.textContent.split(/^[ \t]*-{3,}[ \t]*$/m).forEach(function (block) {
+    var it = { title: '', type: '', date: '', img: '' };
+    block.split('\n').forEach(function (line) {
+      var m;
+      if ((m = line.match(/^\s*العنوان\s*:\s*(.+)$/))) { it.title = m[1].trim(); return; }
+      if ((m = line.match(/^\s*النوع\s*:\s*(.+)$/))) { it.type = m[1].trim(); return; }
+      if ((m = line.match(/^\s*التاريخ\s*:\s*(.+)$/))) { it.date = m[1].trim(); return; }
+      if ((m = line.match(/^\s*الصورة\s*:\s*(.+)$/))) { it.img = m[1].trim(); }
+    });
+    if (!it.img && !it.title) return;
+    var card = document.createElement('article');
+    card.className = 'abw-latest-card';
+    if (it.type) {
+      var b = document.createElement('span');
+      b.className = 'abw-latest-badge';
+      b.textContent = it.type;
+      card.appendChild(b);
+    }
+    var media = document.createElement('div');
+    media.className = 'abw-latest-media';
+    if (it.img) {
+      var im = document.createElement('img');
+      im.src = it.img;
+      im.alt = it.title || 'شغل جديد';
+      im.loading = 'lazy';
+      media.appendChild(im);
+    }
+    card.appendChild(media);
+    var body = document.createElement('div');
+    body.className = 'abw-latest-body';
+    var h = document.createElement('h3');
+    h.className = 'abw-latest-title';
+    h.textContent = it.title || 'شغل جديد';
+    body.appendChild(h);
+    if (it.date) {
+      var p = document.createElement('p');
+      p.className = 'abw-latest-meta';
+      p.textContent = it.date;
+      body.appendChild(p);
+    }
+    card.appendChild(body);
     wrap.appendChild(card);
   });
 })();
