@@ -1,0 +1,33 @@
+{
+  "name": "عبدالرحمن وليد — فيديو وتصميم",
+  "short_name": "Abdulrahman",
+  "description": "فيديو وتصميم — مونتاج، إعلانات قصيرة، وهوية بصرية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7ecda",
+  "theme_color": "#f7ecda",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
