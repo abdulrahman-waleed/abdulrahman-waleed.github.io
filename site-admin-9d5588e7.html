@@ -100,6 +100,23 @@
   .item .meta{font-size:12.5px;color:var(--muted)}
   .chip{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
   .chip.ok{background:var(--ok-bg);color:var(--ok)}
+  .navedit{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px;background:var(--field)}
+  .navlist{display:flex;gap:8px;flex-wrap:wrap}
+  .navchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:var(--card);font-size:14px}
+  .navchip b{font-weight:600}
+  .navchip button{min-width:38px;height:38px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;border-radius:999px}
+  .navchip button:hover{background:var(--warn-bg);color:var(--ink)}
+  #preview{width:100%;height:min(78vh,720px);border:1px solid var(--line);border-radius:14px;background:#fff;display:block}
+  .savebar{
+    position:sticky;bottom:0;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:var(--card);border-top:1px solid var(--line);
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;
+  }
+  .modebtn{
+    min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer;
+  }
+  .modebtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
   .page-row{
     display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
     width:100%;min-height:58px;padding:12px 14px;margin:8px 0;
@@ -245,26 +262,55 @@
 
       <!-- شاشة تعديل صفحة واحدة -->
       <div id="page-edit-view" class="hidden">
-        <div class="head" style="margin-bottom:8px">
+        <div class="head" style="margin-bottom:6px">
           <button id="backToPages" class="btn small ghost">رجوع</button>
           <span id="editPageName" class="chip ok" style="font-size:15px;padding:6px 14px"></span>
         </div>
-        <p id="editPageHint" class="muted" style="font-size:12.5px;direction:ltr;text-align:left"></p>
+        <p id="editPageHint" class="muted" style="font-size:12.5px;direction:ltr;text-align:left;margin-bottom:10px"></p>
 
-        <div class="row tight">
-          <button id="reloadBtn" class="btn ghost small" disabled>حمّلها من جديد</button>
-          <button id="revertBtn" class="btn ghost small" disabled>رجّع آخر نسخة محفوظة</button>
-          <span id="dirtyChip" class="chip hidden">فيه تعديلات مش محفوظة</span>
+        <div class="row" style="gap:8px;margin-bottom:10px">
+          <button id="modeVisual" class="modebtn" aria-pressed="true">الصفحة</button>
+          <button id="modeCode" class="modebtn" aria-pressed="false">كود</button>
+          <button id="addSectionBtn" class="btn small" style="margin-inline-start:auto">أضف قسم</button>
+          <button id="reloadBtn" class="btn ghost small">حمّلها من جديد</button>
+        </div>
+
+        <p id="editHint" class="muted" style="font-size:13px">دوس على أي كلام في الصفحة واكتب بدله على طول.</p>
+
+        <div id="navEditor" class="navedit">
+          <div class="head" style="margin-bottom:8px">
+            <span style="font-size:14px;font-weight:600">الشريط اللي فوق</span>
+            <button id="navAddBtn" class="btn small">+ لينك</button>
+          </div>
+          <div id="navList" class="navlist"></div>
+          <div id="navForm" class="hidden" style="margin-top:10px">
+            <label for="navLabel" style="margin-top:0">اسم اللينك</label>
+            <input id="navLabel" type="text" placeholder="مثلاً: شغلي">
+            <label for="navTarget">يروح فين؟</label>
+            <select id="navTarget"></select>
+            <div class="row tight">
+              <button id="navFormAdd" class="btn small primary">أضف اللينك</button>
+              <button id="navFormCancel" class="btn small ghost">إلغاء</button>
+            </div>
+          </div>
+          <p id="nav-msg" class="msg"></p>
+        </div>
+
+        <div id="visualWrap">
+          <p id="previewLoading" class="msg info show">بجهّز الصفحة…</p>
+          <iframe id="preview" title="معاينة الصفحة"></iframe>
+        </div>
+
+        <div id="codeWrap" class="hidden">
+          <textarea id="editor" spellcheck="false" disabled placeholder="الكود هيظهر هنا"></textarea>
         </div>
 
         <p id="draft-note" class="msg info"></p>
         <p id="page-msg" class="msg"></p>
 
-        <label for="editor">النص</label>
-        <textarea id="editor" spellcheck="false" disabled placeholder="اختار صفحة من القايمة الأول"></textarea>
-
-        <div class="row tight">
+        <div class="savebar">
           <button id="saveBtn" class="btn primary" disabled>احفظ التعديل</button>
+          <span id="dirtyChip" class="chip hidden">فيه تعديلات مش محفوظة</span>
           <span id="saveState" class="muted"></span>
         </div>
       </div>
@@ -751,38 +797,711 @@
   /* ---------- صفحات الموقع ---------- */
   var PAGE_LABELS = { 'index.html': 'الرئيسية', 'packages.html': 'الباقات' };
   var SELF = (location.pathname.split('/').pop() || '').toLowerCase();
-  var edit = { path:null, sha:null, dirty:false };
+  var edit = { path:null, sha:null, source:'', base:'', dirty:false, mode:'visual', restored:false };
   var ta = $('editor');
+  var frame = $('preview');
+  var recs = [];
   var draftTimer = null;
+  var retryTimers = [];
 
-  function setDirty(v){
-    edit.dirty = v;
-    if (v) show($('dirtyChip')); else hide($('dirtyChip'));
-    $('saveBtn').disabled = !(edit.path && v);
-  }
+  function pageLabel(p){ return PAGE_LABELS[String(p).toLowerCase()] || p; }
   function draftKey(p){ return DRAFT(p); }
-  function saveDraft(){
-    if (!edit.path) return;
-    try { localStorage.setItem(draftKey(edit.path), ta.value); } catch(e){}
+  function hasDraft(p){ try { return !!localStorage.getItem(draftKey(p)); } catch(e){ return false; } }
+  function escapeRe(x){ return String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function escHtml(t){
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function hasDraft(p){
-    try { return !!localStorage.getItem(draftKey(p)); } catch(e){ return false; }
+  function cleanValue(t){
+    return String(t).replace(/\s+/g, ' ').trim().replace(/<\/script/gi, '<\\/script');
   }
-  function pageLabel(p){
-    return PAGE_LABELS[String(p).toLowerCase()] || p;
+
+  /* ---------- بلوكات الكلام ---------- */
+  function parseBlockLines(text){
+    var out = [];
+    var lines = String(text).split('\n');
+    for (var i = 0; i < lines.length; i++){
+      var m = /^(\s*)([^:\n]{1,80}?)\s*:\s*(.*)$/.exec(lines[i]);
+      if (!m) continue;
+      var key = m[2].trim(), value = m[3].trim();
+      if (!key || !value) continue;
+      out.push({ idx: i, key: key, value: value });
+    }
+    return out;
   }
-  ta.addEventListener('input', function(){
-    setDirty(true);
+
+  function findBlockRange(src, id){
+    if (!id) return null;
+    var re = new RegExp('<script\\b[^>]*\\bid\\s*=\\s*["\']' + escapeRe(id) + '["\'][^>]*>', 'i');
+    var m = re.exec(src);
+    if (!m) return null;
+    var innerStart = m.index + m[0].length;
+    var close = src.toLowerCase().indexOf('</script', innerStart);
+    if (close === -1) return null;
+    return { innerStart: innerStart, innerEnd: close };
+  }
+
+  function allBlockRanges(src){
+    var out = [];
+    var re = /<script\b[^>]*type\s*=\s*["']text\/plain["'][^>]*>/gi;
+    var m;
+    while ((m = re.exec(src))){
+      var innerStart = m.index + m[0].length;
+      var close = src.toLowerCase().indexOf('</script', innerStart);
+      if (close === -1) break;
+      out.push({ start: m.index, end: close, innerStart: innerStart, innerEnd: close });
+      re.lastIndex = close;
+    }
+    return out;
+  }
+
+  function lineValueRange(src, blockId, lineIdx, key){
+    var r = findBlockRange(src, blockId);
+    if (!r) return null;
+    var inner = src.slice(r.innerStart, r.innerEnd);
+    var lines = inner.split('\n');
+    if (lineIdx < 0 || lineIdx >= lines.length) return null;
+    var ln = lines[lineIdx];
+    var m = new RegExp('^(\\s*' + escapeRe(key) + '\\s*:\\s*)').exec(ln);
+    if (!m) return null;
+    var lineStart = r.innerStart;
+    for (var i = 0; i < lineIdx; i++) lineStart += lines[i].length + 1;
+    return { start: lineStart + m[1].length, end: lineStart + ln.length };
+  }
+
+  function nthIndexOutsideBlocks(src, text, rank){
+    var ranges = allBlockRanges(src);
+    var pos = -1, from = 0, seen = 0;
+    while (true){
+      var i = src.indexOf(text, from);
+      if (i === -1) break;
+      var inBlock = ranges.some(function(r){ return i >= r.start && i < r.end; });
+      if (!inBlock){
+        if (seen === rank) { pos = i; break; }
+        seen++;
+      }
+      from = i + text.length;
+    }
+    if (pos === -1 && rank === 0){
+      var j = src.indexOf(text);
+      if (j !== -1) pos = j;
+    }
+    return pos;
+  }
+
+  /* ---------- الأقسام ---------- */
+  function findSections(src){
+    var out = [];
+    var re = /<section\b[^>]*>/gi;
+    var m;
+    while ((m = re.exec(src))){
+      var openEnd = m.index + m[0].length;
+      var depth = 1, closeEnd = -1;
+      var tagRe = /<(\/?)section\b[^>]*>/gi;
+      tagRe.lastIndex = openEnd;
+      var t;
+      while ((t = tagRe.exec(src))){
+        if (t[1] === '/'){ depth--; if (depth === 0){ closeEnd = t.index + t[0].length; break; } }
+        else depth++;
+      }
+      if (closeEnd === -1) break;
+      out.push({ start: m.index, end: closeEnd });
+      re.lastIndex = closeEnd;
+    }
+    return out;
+  }
+
+  function domSections(doc){
+    return Array.prototype.slice.call(doc.querySelectorAll('section')).filter(function(sec){
+      var par = sec.parentElement;
+      return !(par && par.closest && par.closest('section'));
+    });
+  }
+
+  /* ---------- الشريط اللي فوق ---------- */
+  function navRange(src){
+    var m = /<nav\b[^>]*class="[^"]*abw-nav-links[^"]*"[^>]*>/i.exec(src);
+    if (!m) return null;
+    var start = m.index + m[0].length;
+    var end = src.toLowerCase().indexOf('</nav>', start);
+    if (end === -1) return null;
+    return { start: start, end: end, openStart: m.index };
+  }
+  function navItems(src){
+    var r = navRange(src);
+    if (!r) return [];
+    var inner = src.slice(r.start, r.end);
+    var out = [];
+    var re = /<a\b[^>]*class="[^"]*abw-nav-link[^"]*"[^>]*>[\s\S]*?<\/a>/gi;
+    var m;
+    while ((m = re.exec(inner))){
+      var href = (/\bhref="([^"]*)"/i.exec(m[0]) || [])[1] || '';
+      var label = (/\bdata-label="([^"]*)"/i.exec(m[0]) || [])[1] || '';
+      out.push({ start: r.start + m.index, end: r.start + m.index + m[0].length, href: href, label: label, html: m[0] });
+    }
+    return out;
+  }
+
+  /* ---------- تعديلات ---------- */
+  function hostTextNodes(host){
+    var out = [];
+    if (!host) return out;
+    for (var i = 0; i < host.childNodes.length; i++){
+      var n = host.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) out.push(n);
+    }
+    return out;
+  }
+
+  function groupOf(host){
+    var g = [];
+    for (var i = 0; i < recs.length; i++) if (recs[i].host === host) g.push(recs[i]);
+    return g;
+  }
+
+  function markHost(host){
+    var g = groupOf(host);
+    var now = hostTextNodes(host);
+    g.forEach(function(r, i){
+      var v = now[i] ? cleanValue(now[i].nodeValue) : '';
+      r.changed = v !== cleanValue(r.orig);
+    });
+  }
+
+  function changedCount(){
+    var n = 0;
+    for (var i = 0; i < recs.length; i++) if (recs[i].changed) n++;
+    return n;
+  }
+
+  function untargetedChanged(){
+    var out = [];
+    recs.forEach(function(r){ if (r.changed && !r.target) out.push(r); });
+    return out;
+  }
+
+  function collectEdits(){
+    var src = edit.source;
+    var edits = [];
+    var navCache = null;
+    recs.forEach(function(r){
+      if (!r.changed) return;
+      var g = groupOf(r.host);
+      var idx = g.indexOf(r);
+      var nodes = hostTextNodes(r.host);
+      var val = nodes[idx] ? cleanValue(nodes[idx].nodeValue) : '';
+      if (!r.target) return;
+      if (r.target.type === 'line'){
+        var rg = lineValueRange(src, r.target.blockId, r.target.line, r.target.key);
+        if (rg) edits.push({ start: rg.start, end: rg.end, text: val });
+      } else if (r.target.type === 'raw'){
+        var pos = r.target.pos;
+        if (pos == null || src.slice(pos, pos + r.orig.length) !== r.orig){
+          pos = nthIndexOutsideBlocks(src, r.orig, r.target.rank || 0);
+        }
+        if (pos >= 0) edits.push({ start: pos, end: pos + r.orig.length, text: val });
+      } else if (r.target.type === 'nav'){
+        if (!navCache) navCache = navItems(src);
+        var it = navCache[r.target.index];
+        if (it){
+          var html = it.html
+            .replace(/data-label="[^"]*"/, 'data-label="' + escHtml(val) + '"')
+            .replace(/>([\s\S]*)<\/a>\s*$/, function(m, inner){ return '>' + escHtml(val) + '</a>'; });
+          edits.push({ start: it.start, end: it.end, text: html });
+        }
+      }
+    });
+    return edits;
+  }
+
+  function applyEdits(src, edits){
+    edits.sort(function(a, b){ return b.start - a.start; });
+    var out = src;
+    var last = Infinity;
+    edits.forEach(function(e){
+      if (e.end > last) return;
+      out = out.slice(0, e.start) + e.text + out.slice(e.end);
+      last = e.start;
+    });
+    return out;
+  }
+
+  function buildSource(){
+    if (edit.mode === 'code') return ta.value;
+    return applyEdits(edit.source, collectEdits());
+  }
+  function currentSource(){ return (edit.mode === 'code') ? ta.value : buildSource(); }
+
+  function updateDirty(){
+    var n = (edit.mode === 'code') ? (ta.value !== edit.source ? 1 : 0) : changedCount();
+    var dirty = n > 0 || edit.restored;
+    edit.dirty = dirty;
+    if (dirty) show($('dirtyChip')); else hide($('dirtyChip'));
+    $('dirtyChip').textContent = (edit.mode !== 'code' && n > 0)
+      ? (n === 1 ? 'تعديل واحد' : n + ' تعديلات')
+      : 'فيه تعديلات مش محفوظة';
+    $('saveBtn').disabled = !(edit.path && dirty);
+    return dirty;
+  }
+
+  function scheduleDraft(){
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function(){
+      if (!edit.path) return;
+      try { localStorage.setItem(draftKey(edit.path), currentSource()); } catch(e){}
+    }, 1000);
+  }
+
+  /* ---------- المحرّر المرئي ---------- */
+  function isVisibleEl(el){
+    if (!el || !el.isConnected) return false;
+    if (el.closest && el.closest('script,style,template,noscript,.abw-admin-move')) return false;
+    var cs = el.ownerDocument.defaultView.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function findTarget(host, text, rank){
+    var trim = text.trim();
+    var navLink = host.closest ? host.closest('a.abw-nav-link') : null;
+    if (navLink){
+      var items = navItems(edit.source);
+      var href = navLink.getAttribute('href') || '';
+      for (var i = 0; i < items.length; i++){
+        if (items[i].href === href && items[i].label === trim) return { type:'nav', index:i };
+      }
+    }
+
+    var src = edit.source;
+    var blocks = allBlockRanges(src);
+    var parsed = blocks.map(function(b){
+      return { id: (/<script\b[^>]*\bid\s*=\s*["']([^"']+)["']/i.exec(src.slice(b.start, b.innerStart)) || [])[1] || '', lines: parseBlockLines(src.slice(b.innerStart, b.innerEnd)) };
+    });
+    var myPos = src.length;
+    var hostMarker = null;
+
+    // nearest block before the host: approximated by document order in the iframe
+    var doc = host.ownerDocument;
+    var order = Array.prototype.slice.call(doc.querySelectorAll('body *'));
+    var posOf = new Map();
+    order.forEach(function(el, i){ posOf.set(el, i); });
+    var hostPos = posOf.get(host);
+    var blockEls = Array.prototype.slice.call(doc.querySelectorAll('script[type="text/plain"]'));
+    var bi = -1;
+    for (var k = 0; k < blockEls.length; k++){
+      var bp = posOf.get(blockEls[k]);
+      if (bp != null && bp < hostPos) bi = k;
+    }
+
+    var dt = host.getAttribute('data-t') || (host.closest('[data-t]') ? host.closest('[data-t]').getAttribute('data-t') : null);
+
+    if (bi >= 0 && parsed[bi]){
+      var blk = parsed[bi];
+      if (dt){
+        for (var q = 0; q < blk.lines.length; q++){
+          if (blk.lines[q].key === dt && blk.lines[q].value === trim){
+            return { type:'line', blockId: blk.id, line: blk.lines[q].idx, key: blk.lines[q].key };
+          }
+        }
+      }
+      var near = blk.lines.filter(function(l){ return l.value === trim; });
+      if (near.length === 1) return { type:'line', blockId: blk.id, line: near[0].idx, key: near[0].key };
+    }
+    if (dt){
+      for (var b2 = 0; b2 < parsed.length; b2++){
+        for (var q2 = 0; q2 < parsed[b2].lines.length; q2++){
+          if (parsed[b2].lines[q2].key === dt && parsed[b2].lines[q2].value === trim){
+            return { type:'line', blockId: parsed[b2].id, line: parsed[b2].lines[q2].idx, key: parsed[b2].lines[q2].key };
+          }
+        }
+      }
+    }
+    var found = [];
+    parsed.forEach(function(b3){
+      b3.lines.forEach(function(l){ if (l.value === trim) found.push({ blockId: b3.id, line: l.idx, key: l.key }); });
+    });
+    if (found.length === 1) return { type:'line', blockId: found[0].blockId, line: found[0].line, key: found[0].key };
+
+    var pos = nthIndexOutsideBlocks(src, trim, rank);
+    if (pos >= 0) return { type:'raw', pos: pos, rank: rank };
+    return null;
+  }
+
+  function selectAllIn(el){
+    try{
+      var doc = el.ownerDocument;
+      var sel = doc.getSelection();
+      var r = doc.createRange();
+      r.selectNodeContents(el);
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }catch(e){}
+  }
+
+  function onKeyDown(e){
+    if (e.key === 'Enter'){ e.preventDefault(); }
+    else if (e.key === 'Escape'){ e.target.blur(); }
+  }
+
+  function onPaste(e){
+    e.preventDefault();
+    var text = '';
+    try { text = (e.clipboardData || window.clipboardData).getData('text'); } catch(err){}
+    if (!text) return;
+    text = text.replace(/\s+/g, ' ');
+    try { e.target.ownerDocument.execCommand('insertText', false, text); } catch(err){}
+  }
+
+  function onHostInput(e){
+    var host = e.currentTarget;
+    markHost(host);
     clearMsg($('page-msg'));
     $('saveState').textContent = '';
-    clearTimeout(draftTimer);
-    draftTimer = setTimeout(saveDraft, 400);
-  });
+    updateDirty();
+    scheduleDraft();
+  }
 
-  window.addEventListener('beforeunload', function(e){
-    if (edit.dirty){ e.preventDefault(); e.returnValue = ''; return ''; }
-  });
+  function attachEditor(){
+    var doc;
+    try { doc = frame.contentDocument; } catch(e){ return false; }
+    if (!doc || !doc.body) return false;
 
+    var anyVisible = false;
+    var probe = doc.querySelectorAll('body *');
+    for (var pi = 0; pi < probe.length; pi++){ if (isVisibleEl(probe[pi])) { anyVisible = true; break; } }
+    if (!anyVisible) return false;
+
+    if (doc.__abwAttached){ scanTextNodes(doc); return true; }
+    doc.__abwAttached = true;
+
+    var st = doc.createElement('style');
+    st.id = 'abw-admin-style';
+    st.textContent = [
+      '[contenteditable="true"]{cursor:text;outline:0}',
+      '[contenteditable="true"][data-abw-hover="1"]{outline:2px dashed rgba(138,90,43,.6);outline-offset:3px;border-radius:4px;background:rgba(217,165,106,.16)}',
+      '[contenteditable="true"]:focus{outline:2px solid #8a5a2b;outline-offset:3px;background:rgba(217,165,106,.26)}',
+      '.abw-admin-move{position:absolute;top:8px;right:8px;z-index:2147483000;display:flex;gap:4px;background:#fffdf8;border:1px solid #e3d6bf;border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.14);direction:rtl}',
+      '.abw-admin-move button{width:40px;height:36px;border:0;background:transparent;font-size:15px;line-height:1;color:#1d1a14;cursor:pointer;border-radius:999px}',
+      '.abw-admin-move button:hover{background:rgba(138,90,43,.14)}',
+      '.abw-admin-move button:disabled{opacity:.28;cursor:default}'
+    ].join('');
+    (doc.head || doc.documentElement).appendChild(st);
+
+    // hover highlight on the innermost editable host
+    var lastHover = null;
+    doc.addEventListener('mouseover', function(e){
+      var el = e.target;
+      if (el && el.nodeType === 3) el = el.parentElement;
+      var host = el && el.closest ? el.closest('[contenteditable="true"]') : null;
+      if (lastHover && lastHover !== host) lastHover.removeAttribute('data-abw-hover');
+      if (host) host.setAttribute('data-abw-hover', '1');
+      lastHover = host;
+    }, true);
+
+    // don't let links/buttons act while editing, and always focus the text host
+    doc.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a,button,summary') : null;
+      if (a){ e.preventDefault(); }
+      var t = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+      var host = t && t.closest ? t.closest('[contenteditable="true"]') : null;
+      if (host && doc.activeElement !== host){ try { host.focus(); } catch(err){} }
+    }, true);
+
+    // section move bars
+    var secsDom = domSections(doc);
+    var secsSrc = findSections(edit.source);
+    var canMove = secsDom.length > 1 && secsDom.length === secsSrc.length;
+    secsDom.forEach(function(sec, si){
+      var bar = sec.querySelector(':scope > .abw-admin-move');
+      if (!bar){
+        bar = doc.createElement('div');
+        bar.className = 'abw-admin-move';
+        bar.setAttribute('contenteditable', 'false');
+        bar.innerHTML = '<button type="button" data-dir="up" aria-label="حرّك القسم لأعلى">▲</button>'
+          + '<button type="button" data-dir="down" aria-label="حرّك القسم لأسفل">▼</button>';
+        if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+        sec.appendChild(bar);
+        (function(i){
+          bar.querySelector('[data-dir="up"]').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); moveSection(i, 'up'); });
+          bar.querySelector('[data-dir="down"]').addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); moveSection(i, 'down'); });
+        })(si);
+      }
+      bar.style.display = canMove ? 'flex' : 'none';
+      bar.querySelector('[data-dir="up"]').disabled = si === 0;
+      bar.querySelector('[data-dir="down"]').disabled = si === secsDom.length - 1;
+    });
+
+    scanTextNodes(doc);
+
+    if (doc.__abwObserver) doc.__abwObserver.disconnect();
+    var pending = null;
+    var obs = new MutationObserver(function(){
+      clearTimeout(pending);
+      pending = setTimeout(function(){
+        try { scanTextNodes(doc); } catch(e){}
+      }, 350);
+    });
+    obs.observe(doc.body, { childList: true, subtree: true, characterData: false });
+    doc.__abwObserver = obs;
+    return true;
+  }
+
+  // additive: adds newly rendered text nodes without touching existing records
+  function scanTextNodes(doc){
+    var ranks = {};
+    recs.forEach(function(r){ var t = r.orig.trim(); ranks[t] = (ranks[t] || 0) + 1; });
+    var walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    var added = 0;
+    while ((node = walker.nextNode())){
+      var val = node.nodeValue;
+      if (!val || !val.trim()) continue;
+      var host = node.parentElement;
+      if (!host) continue;
+      if (host.closest && host.closest('script,style,template,noscript,.abw-admin-move')) continue;
+      if (node.__abwRec) continue;
+      var trim = val.trim();
+      var rank = ranks[trim] || 0;
+      ranks[trim] = rank + 1;
+      var target = findTarget(host, val, rank);
+      var rec = { node: node, host: host, orig: val, target: target, changed: false };
+      node.__abwRec = rec;
+      recs.push(rec);
+      added++;
+      if (!host.__abwHost){
+        host.__abwHost = true;
+        host.setAttribute('contenteditable', 'true');
+        host.addEventListener('input', onHostInput);
+        host.addEventListener('keydown', onKeyDown);
+        host.addEventListener('paste', onPaste);
+        host.addEventListener('focus', function(){
+          var h = this;
+          if (h.__abwFocused) return;
+          h.__abwFocused = true;
+          setTimeout(function(){
+            if (doc.activeElement === h) selectAllIn(h);
+            h.__abwFocused = false;
+          }, 0);
+        });
+      }
+    }
+    if (added){
+      var noTarget = recs.filter(function(r){ return !r.target; }).length;
+      $('editHint').textContent = 'دوس على أي كلام في الصفحة واكتب بدله على طول. اللي بيبان عليه إطار متقطّع لما تقف عليه هو اللي بيتعدّل.'
+        + (noTarget ? ' فيه ' + noTarget + ' سطر بيتحسب من كود الموقع (زي عداد الزيارات) ومش هينفع يتحفظ.' : '');
+    }
+    return added;
+  }
+
+  function renderPreview(){
+    recs = [];
+    retryTimers.forEach(function(t){ clearTimeout(t); });
+    retryTimers = [];
+    var ld = $('previewLoading');
+    ld.textContent = 'بجهّز الصفحة…';
+    show(ld);
+    frame.onload = function(){
+      var ok = attachEditor();
+      if (ok) hide(ld);
+      retryTimers.push(setTimeout(function(){ if (attachEditor()) hide(ld); }, 800));
+      retryTimers.push(setTimeout(function(){ if (attachEditor()) hide(ld); }, 2000));
+      retryTimers.push(setTimeout(function(){ if (attachEditor()) hide(ld); }, 4000));
+      retryTimers.push(setTimeout(function(){
+        if (!recs.length){ ld.textContent = 'المعاينة مش راضية تفتح. جرّب «حمّلها من جديد»، أو عدّل من «كود».'; show(ld); }
+      }, 6000));
+      updateDirty();
+      renderNav();
+    };
+    frame.srcdoc = edit.source;
+  }
+
+  /* ---------- الشريط: عرض وتعديل ---------- */
+  function renderNav(){
+    var list = $('navList');
+    if (!list) return;
+    list.innerHTML = '';
+    var items = navItems(edit.source);
+    if (!items.length){
+      var empty = document.createElement('span');
+      empty.className = 'muted';
+      empty.textContent = 'مفيش لينكات في الشريط.';
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function(it, i){
+      var chip = document.createElement('span');
+      chip.className = 'navchip';
+      var b = document.createElement('b');
+      b.textContent = it.label || it.href;
+      chip.appendChild(b);
+      var mk = function(txt, title, fn, dis){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = txt;
+        btn.title = title;
+        btn.disabled = !!dis;
+        btn.addEventListener('click', fn);
+        return btn;
+      };
+      chip.appendChild(mk('▲', 'حرّك لليمين', function(){ navMove(i, -1); }, i === 0));
+      chip.appendChild(mk('▼', 'حرّك للشمال', function(){ navMove(i, 1); }, i === items.length - 1));
+      chip.appendChild(mk('✕', 'امسح اللينك', function(){ navRemove(i); }));
+      list.appendChild(chip);
+    });
+  }
+
+  function navTargets(){
+    var doc;
+    try { doc = frame.contentDocument; } catch(e){ return []; }
+    if (!doc) return [];
+    return domSections(doc).map(function(sec, i){
+      var h = sec.querySelector('h1,h2,h3');
+      var label = (h ? h.textContent : '').replace(/\s+/g, ' ').trim().slice(0, 40) || ('قسم ' + (i + 1));
+      return { id: sec.id || '', label: label };
+    }).filter(function(t){ return t.id; });
+  }
+
+  function refreshNavForm(){
+    var sel = $('navTarget');
+    sel.innerHTML = '';
+    var ts = navTargets();
+    if (!ts.length){
+      var o = document.createElement('option');
+      o.value = ''; o.textContent = 'مفيش أقسام ليها عنوان';
+      sel.appendChild(o);
+      return;
+    }
+    ts.forEach(function(t){
+      var o = document.createElement('option');
+      o.value = '#' + t.id;
+      o.textContent = t.label;
+      sel.appendChild(o);
+    });
+  }
+
+  function navAdd(label, href){
+    var src = buildSource();
+    var items = navItems(src);
+    var r = navRange(src);
+    if (!r) return;
+    var html = '<a class="abw-nav-link" href="' + escHtml(href) + '" data-label="' + escHtml(label) + '" data-tools="pen star spark">' + escHtml(label) + '</a>';
+    var at = items.length ? items[items.length - 1].end : r.start;
+    var out = src.slice(0, at) + '\n      ' + html + src.slice(at);
+    applyStructural(out, 'اتضاف لينك جديد في الشريط. تقدر تعدّل اسمه من الصفحة نفسها.');
+  }
+
+  function navRemove(idx){
+    var src = buildSource();
+    var items = navItems(src);
+    var it = items[idx];
+    if (!it) return;
+    var start = it.start;
+    while (start > 0 && (src[start - 1] === ' ' || src[start - 1] === '\t')) start--;
+    if (src[start - 1] === '\n') start--;
+    var out = src.slice(0, start) + src.slice(it.end);
+    applyStructural(out, 'اتمسح اللينك من الشريط.');
+  }
+
+  function navMove(idx, dir){
+    var src = buildSource();
+    var items = navItems(src);
+    var j = idx + dir;
+    if (j < 0 || j >= items.length) return;
+    var a = items[Math.min(idx, j)], b = items[Math.max(idx, j)];
+    var between = src.slice(a.end, b.start);
+    var out = src.slice(0, a.start) + b.html + between + a.html + src.slice(b.end);
+    applyStructural(out, 'اتغيّر ترتيب اللينكات.');
+  }
+
+  function applyStructural(out, note){
+    edit.source = out;
+    edit.restored = edit.restored || out !== edit.base;
+    ta.value = out;
+    renderPreview();
+    updateDirty();
+    $('saveState').textContent = '';
+    if (note) msg($('nav-msg'), note, 'info');
+  }
+
+  function moveSection(idx, dir){
+    var j = dir === 'up' ? idx - 1 : idx + 1;
+    var src = buildSource();
+    var secs = findSections(src);
+    if (idx < 0 || j < 0 || j >= secs.length || idx >= secs.length) return;
+    var prefix = src.slice(0, secs[0].start);
+    var suffix = src.slice(secs[secs.length - 1].end);
+    var blocks = secs.map(function(x){ return src.slice(x.start, x.end); });
+    var seps = [];
+    for (var k = 0; k < secs.length - 1; k++) seps.push(src.slice(secs[k].end, secs[k + 1].start));
+    var tmp = blocks[idx]; blocks[idx] = blocks[j]; blocks[j] = tmp;
+    var out = prefix + blocks[0];
+    for (var k2 = 1; k2 < blocks.length; k2++) out += seps[k2 - 1] + blocks[k2];
+    out += suffix;
+    edit.source = out;
+    edit.restored = edit.restored || out !== edit.base;
+    ta.value = out;
+    renderPreview();
+    updateDirty();
+    scrollToSection(j);
+    $('saveState').textContent = '';
+    msg($('page-msg'), 'اتحرّك القسم. اضغط «احفظ التعديل» لما تخلص.', 'info');
+  }
+
+  function buildSectionTemplate(src){
+    var band = 'abw-band abw-about';
+    var m = /<section[^>]*class="([^"]*\babw-band\b[^"]*abw-about[^"]*)"/i.exec(src);
+    if (m) band = m[1];
+    var n = 1, title = 'عنوان القسم الجديد', body = 'اكتب هنا الكلام اللي عايزه يظهر في القسم ده.';
+    while (src.indexOf(title) !== -1 || src.indexOf(body) !== -1){
+      n++;
+      title = 'عنوان القسم الجديد ' + n;
+      body = 'اكتب هنا الكلام اللي عايزه يظهر في القسم ده. ' + n;
+    }
+    return '<section class="' + band + '">\n'
+      + '  <div class="abw-inner">\n'
+      + '    <span class="abw-chip">قسم جديد</span>\n'
+      + '    <h2 class="abw-heading">' + title + '</h2>\n'
+      + '    <p class="abw-lead">' + body + '</p>\n'
+      + '  </div>\n'
+      + '</section>';
+  }
+
+  function addSection(){
+    if (!edit.path) return;
+    var src = buildSource();
+    var secs = findSections(src);
+    var tpl = buildSectionTemplate(src);
+    var at;
+    if (secs.length) at = secs[secs.length - 1].end;
+    else at = src.toLowerCase().lastIndexOf('</body>');
+    if (at < 0) at = src.length;
+    var out = src.slice(0, at) + '\n\n' + tpl + '\n' + src.slice(at);
+    edit.source = out;
+    edit.restored = edit.restored || out !== edit.base;
+    ta.value = out;
+    renderPreview();
+    updateDirty();
+    scrollToSection(secs.length);
+    $('saveState').textContent = '';
+    msg($('page-msg'), 'اتضاف قسم جديد في الآخر. عدّل عنوانه وكلامه من هنا، وحرّكه بأسهم ▲▼، وبعدين احفظ.', 'info');
+  }
+
+  function scrollToSection(i){
+    var run = function(){
+      var doc;
+      try { doc = frame.contentDocument; } catch(e){ return; }
+      if (!doc) return;
+      var secs = domSections(doc);
+      var sec = secs[i];
+      if (sec && frame.contentWindow){
+        try { frame.contentWindow.scrollTo(0, Math.max(0, sec.offsetTop - 40)); } catch(e){}
+      }
+    };
+    setTimeout(run, 900);
+    setTimeout(run, 2000);
+  }
+
+  /* ---------- قايمة الصفحات ---------- */
   function pageRow(file){
     var name = file.name;
     var btn = document.createElement('button');
@@ -837,21 +1556,28 @@
 
   function openPage(path){
     if (edit.dirty && !window.confirm('فيه تعديلات مش محفوظة على الصفحة اللي فاتحة. تسيبها وتفتح صفحة تانية؟ (بتتخزن كمسودة على الجهاز)')) return;
-    if (edit.dirty) saveDraft();
+    if (edit.dirty) { try { localStorage.setItem(draftKey(edit.path), currentSource()); } catch(e){} }
     hide($('pages-view'));
     show($('page-edit-view'));
     $('editPageName').textContent = pageLabel(path);
     $('editPageHint').textContent = path;
+    edit.path = path;
+    edit.sha = null;
+    edit.source = '';
+    edit.base = '';
+    edit.restored = false;
+    edit.mode = 'visual';
+    $('modeVisual').setAttribute('aria-pressed', 'true');
+    $('modeCode').setAttribute('aria-pressed', 'false');
+    show($('visualWrap')); hide($('codeWrap')); show($('addSectionBtn')); show($('navEditor'));
     ta.value = '';
     ta.disabled = true;
     $('saveState').textContent = '';
     clearMsg($('page-msg'));
     clearMsg($('draft-note'));
-    edit.path = path;
-    edit.sha = null;
-    setDirty(false);
-    $('reloadBtn').disabled = true;
-    $('revertBtn').disabled = true;
+    clearMsg($('nav-msg'));
+    hide($('navForm'));
+    updateDirty();
     loadPage(path);
   }
 
@@ -859,15 +1585,19 @@
     if (edit.dirty){
       var ok = window.confirm('فيه تعديلات مش محفوظة. هتتخزن كمسودة على الجهاز وتقدر ترجّعها بعدين. ترجع؟');
       if (!ok) return;
-      saveDraft();
+      try { localStorage.setItem(draftKey(edit.path), currentSource()); } catch(e){}
     }
     hide($('page-edit-view'));
     show($('pages-view'));
+    frame.srcdoc = '';
+    recs = [];
     edit.path = null;
     edit.sha = null;
-    ta.value = '';
-    ta.disabled = true;
-    setDirty(false);
+    edit.source = '';
+    edit.base = '';
+    edit.restored = false;
+    edit.dirty = false;
+    hide($('dirtyChip'));
     loadPages();
   }
 
@@ -885,13 +1615,15 @@
 
       edit.path = path;
       edit.sha = d.sha;
-      ta.disabled = false;
+      edit.source = text;
+      edit.base = text;
+      edit.restored = false;
       ta.value = text;
-      setDirty(false);
+      ta.disabled = false;
       clearMsg($('page-msg'));
       $('saveState').textContent = '';
-      $('reloadBtn').disabled = false;
-      $('revertBtn').disabled = false;
+      renderPreview();
+      refreshNavForm();
 
       var draft = null;
       try { draft = localStorage.getItem(draftKey(path)); } catch(e){}
@@ -904,7 +1636,14 @@
         yes.className = 'btn small primary';
         yes.textContent = 'رجّع تعديلاتي';
         yes.addEventListener('click', function(){
-          ta.value = draft; setDirty(true); clearMsg(note); row.remove();
+          edit.source = draft;
+          edit.restored = true;
+          ta.value = draft;
+          clearMsg(note);
+          row.remove();
+          if (edit.mode === 'visual') renderPreview(); else updateDirty();
+          renderNav();
+          updateDirty();
         });
         var no = document.createElement('button');
         no.className = 'btn small ghost';
@@ -918,28 +1657,86 @@
       } else {
         clearMsg(note);
       }
+      updateDirty();
     } catch(e){
       msg($('page-msg'), errAr(e), 'err');
-      $('reloadBtn').disabled = false;
     }
   }
 
+  function setMode(m){
+    if (m === edit.mode) return;
+    if (m === 'code'){
+      var src = buildSource();
+      edit.source = src;
+      edit.restored = edit.restored || src !== edit.base;
+      ta.value = src;
+      ta.disabled = false;
+      hide($('visualWrap'));
+      show($('codeWrap'));
+      hide($('navEditor'));
+      hide($('addSectionBtn'));
+      edit.mode = 'code';
+    } else {
+      if (ta.value !== edit.source){
+        edit.source = ta.value;
+        edit.restored = edit.restored || edit.source !== edit.base;
+      }
+      show($('visualWrap'));
+      hide($('codeWrap'));
+      show($('navEditor'));
+      show($('addSectionBtn'));
+      edit.mode = 'visual';
+      renderPreview();
+      refreshNavForm();
+    }
+    $('modeVisual').setAttribute('aria-pressed', edit.mode === 'visual' ? 'true' : 'false');
+    $('modeCode').setAttribute('aria-pressed', edit.mode === 'code' ? 'true' : 'false');
+    updateDirty();
+  }
+
+  ta.addEventListener('input', function(){
+    clearMsg($('page-msg'));
+    $('saveState').textContent = '';
+    updateDirty();
+    scheduleDraft();
+  });
+
+  window.addEventListener('beforeunload', function(e){
+    if (edit.dirty){ e.preventDefault(); e.returnValue = ''; return ''; }
+  });
+
   $('backToPages').addEventListener('click', backToPages);
   $('pagesRefresh').addEventListener('click', loadPages);
+  $('modeVisual').addEventListener('click', function(){ setMode('visual'); });
+  $('modeCode').addEventListener('click', function(){ setMode('code'); });
+  $('addSectionBtn').addEventListener('click', addSection);
+  $('navAddBtn').addEventListener('click', function(){
+    refreshNavForm();
+    $('navLabel').value = '';
+    show($('navForm'));
+    $('navLabel').focus();
+  });
+  $('navFormCancel').addEventListener('click', function(){ hide($('navForm')); });
+  $('navFormAdd').addEventListener('click', function(){
+    var label = $('navLabel').value.trim();
+    var href = $('navTarget').value;
+    if (!label){ msg($('nav-msg'), 'اكتب اسم اللينك الأول.', 'err'); return; }
+    if (!href){ msg($('nav-msg'), 'اختار القسم اللي اللينك يروح له.', 'err'); return; }
+    clearMsg($('nav-msg'));
+    hide($('navForm'));
+    navAdd(label, href);
+  });
   $('reloadBtn').addEventListener('click', function(){
     if (!edit.path) return;
     if (edit.dirty && !window.confirm('هتضيع التعديلات اللي مش محفوظة. أكمل؟')) return;
-    loadPage(edit.path, false);
-  });
-  $('revertBtn').addEventListener('click', function(){
-    if (!edit.path) return;
-    if (!window.confirm('هترجع لآخر نسخة محفوظة على الموقع، وتعديلاتك الحالية هتضيع. أكمل؟')) return;
+    edit.restored = false;
     loadPage(edit.path, false);
   });
 
   $('saveBtn').addEventListener('click', async function(){
     if (!edit.path) return;
-    var text = ta.value;
+    var skipped = (edit.mode === 'visual') ? untargetedChanged() : [];
+    var src = currentSource();
     var btn = $('saveBtn');
     btn.disabled = true;
     $('saveState').textContent = 'بحفظ…';
@@ -949,19 +1746,25 @@
         method: 'PUT',
         body: {
           message: 'تعديل ' + edit.path + ' من لوحة التحكم',
-          content: b64encodeUtf8(text),
+          content: b64encodeUtf8(src),
           branch: CFG.branch,
           sha: edit.sha
         }
       });
       edit.sha = (r.data.content && r.data.content.sha) || edit.sha;
-      setDirty(false);
-      $('saveState').textContent = 'تم الحفظ ✓';
+      edit.source = src;
+      edit.base = src;
+      edit.restored = false;
+      ta.value = src;
       try { localStorage.removeItem(draftKey(edit.path)); } catch(e){}
       clearMsg($('draft-note'));
+      $('saveState').textContent = 'تم الحفظ ✓';
       var el = $('page-msg');
       el.className = 'msg show ok';
       el.textContent = 'تم الحفظ ✓ الموقع هيتحدّث خلال دقيقة تقريبًا.';
+      if (skipped.length){
+        el.textContent += '\n' + skipped.length + ' سطر بيتحسب من كود الموقع (زي عداد الزيارات) ومش بيتحفظ.';
+      }
       if (r.data.commit && r.data.commit.html_url){
         var a = document.createElement('a');
         a.href = r.data.commit.html_url;
@@ -972,14 +1775,16 @@
         el.appendChild(document.createElement('br'));
         el.appendChild(a);
       }
+      if (edit.mode === 'visual') renderPreview(); else updateDirty();
+      renderNav();
       loadCommits(true);
     } catch(e){
       var em = $('page-msg');
       em.className = 'msg show err';
-      em.textContent = errAr(e) + '\nنصك لسه هنا زي ما هو. جرّب تحفظ تاني، أو انسخه واحفظه عندك.';
+      em.textContent = errAr(e) + '\nتعديلاتك لسه هنا زي ما هي. جرّب تحفظ تاني.';
       $('saveState').textContent = 'متحفظش';
-      saveDraft();
-      setDirty(true);
+      try { localStorage.setItem(draftKey(edit.path), currentSource()); } catch(err){}
+      updateDirty();
       btn.disabled = false;
     }
   });
